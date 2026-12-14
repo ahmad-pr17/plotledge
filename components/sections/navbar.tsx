@@ -1,12 +1,13 @@
 'use client'
 
 import { motion, useScroll, useSpring } from 'motion/react'
-import { Menu, X } from 'lucide-react'
+import { ChevronDown, Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { ButtonLink } from '@/components/shared/button-link'
 import { LanguageSwitcher } from '@/components/shared/language-switcher'
 import { LocaleLink } from '@/components/shared/locale-link'
 import { Logo } from '@/components/shared/logo'
+import { MegaMenuList, MegaMenuPanel } from './mega-menu'
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { useDir, useMessages } from '@/i18n/client'
 import { CRM_LOGIN_URL, CRM_SIGNUP_URL, DEMO_URL, NAV_LINKS } from '@/lib/site'
@@ -17,6 +18,7 @@ export function Navbar() {
   const dir = useDir()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [feat, setFeat] = useState(false)
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.3 })
 
@@ -26,6 +28,19 @@ export function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  useEffect(() => {
+    const open = () => setFeat(true)
+    window.addEventListener('open-features-menu', open)
+    return () => window.removeEventListener('open-features-menu', open)
+  }, [])
+
+  useEffect(() => {
+    if (!feat) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setFeat(false) }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [feat])
 
   return (
     <header
@@ -39,8 +54,17 @@ export function Navbar() {
       <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Logo />
         <nav aria-label={m.common.nav.ariaMain} className="hidden items-center gap-1 lg:flex">
-          {NAV_LINKS.map((l) => (
-            <LocaleLink key={l.href} href={l.href} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2 text-sm font-medium xl:px-3 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+          <button
+            type="button"
+            aria-expanded={feat}
+            aria-controls="mega-menu"
+            onClick={() => setFeat((v) => !v)}
+            className={cn('inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-lg px-2 text-sm font-semibold transition-colors hover:bg-muted xl:px-3', feat ? 'bg-paid-soft text-paid-ink' : 'text-foreground')}>
+            {m.common.nav.features}
+            <ChevronDown className={cn('size-4 transition-transform', feat && 'rotate-180')} aria-hidden />
+          </button>
+          {NAV_LINKS.filter((l) => l.key !== 'features').map((l) => (
+            <LocaleLink key={l.href} href={l.href} onClick={() => setFeat(false)} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2 text-sm font-medium xl:px-3 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
               {m.common.nav[l.key]}
             </LocaleLink>
           ))}
@@ -71,7 +95,14 @@ export function Navbar() {
                 </SheetClose>
               </SheetHeader>
               <nav aria-label={m.common.nav.ariaMobile} className="flex flex-col px-5 py-4">
-                {NAV_LINKS.map((l) => (
+                <details className="group border-b border-border">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-lg font-medium text-foreground [&::-webkit-details-marker]:hidden">
+                    {m.common.nav.features}
+                    <ChevronDown className="size-5 text-primary transition-transform group-open:rotate-180" aria-hidden />
+                  </summary>
+                  <div className="pb-2"><MegaMenuList onNavigate={() => setOpen(false)} /></div>
+                </details>
+                {NAV_LINKS.filter((l) => l.key !== 'features').map((l) => (
                   <LocaleLink key={l.href} href={l.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center rounded-lg text-lg font-medium text-foreground transition-colors hover:text-primary">
                     {m.common.nav[l.key]}
                   </LocaleLink>
@@ -87,6 +118,14 @@ export function Navbar() {
           </Sheet>
         </div>
       </div>
+      {feat && (
+        <>
+          <div aria-hidden onClick={() => setFeat(false)} className="fixed inset-x-0 bottom-0 top-16 z-[-1] hidden bg-foreground/25 lg:block" />
+          <div id="mega-menu" role="region" aria-label={m.megaMenu.ariaLabel} className="absolute inset-x-0 top-full hidden border-b border-border bg-card shadow-[0_30px_50px_-30px_rgb(var(--shadow-color)/.45)] lg:block">
+            <MegaMenuPanel onNavigate={() => setFeat(false)} />
+          </div>
+        </>
+      )}
       <motion.div aria-hidden className="absolute inset-x-0 -bottom-px h-0.5 origin-left rtl:origin-right bg-gradient-to-r rtl:bg-gradient-to-l from-emerald-500 to-amber-400" style={{ scaleX: progress }} />
     </header>
   )

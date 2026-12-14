@@ -1,91 +1,104 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
-import { useRef } from 'react'
+import { useReducedMotion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, MessageCircle } from 'lucide-react'
 import { ButtonLink } from '@/components/shared/button-link'
-import { Magnetic } from '@/components/shared/magnetic'
 import { Container } from '@/components/shared/container'
+import { Magnetic } from '@/components/shared/magnetic'
 import { DEMO_URL, whatsappLink } from '@/lib/site'
 import { useLocale, useMessages } from '@/i18n/client'
-import { HeroPreview } from './hero-preview'
+import { HeroLeads, HeroLedger, HeroPlotMap } from './hero-visuals'
 
-function Word({ children, i, reduce, className }: { children: string; i: number; reduce: boolean | null; className?: string }) {
-  // The text is always in the server HTML. Motion only moves it from a small offset.
-  return (
-    <motion.span
-      className={`inline-block ${className ?? ''}`}
-      initial={reduce ? false : { y: 16, opacity: 0.001 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, delay: 0.08 + i * 0.09, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.span>
-  )
-}
+const SLIDE_MS = 7000
+const SLIDES = ['ledger', 'leads', 'map'] as const
 
 export function Hero() {
   const all = useMessages()
   const m = all.hero
+  const s = all.heroSlides
   const common = all.common
-  const lead = m.title.words
   // Chinese is written without spaces between words, so its headline pieces are joined directly.
   const joiner = useLocale() === 'zh' ? '' : ' '
   const reduce = useReducedMotion()
-  const ref = useRef<HTMLElement>(null)
+  const [slide, setSlide] = useState(0)
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null)
+
+  const start = () => {
+    if (timer.current) clearInterval(timer.current)
+    if (reduce) return
+    timer.current = setInterval(() => setSlide((n) => (n + 1) % SLIDES.length), SLIDE_MS)
+  }
+  useEffect(() => {
+    start()
+    return () => { if (timer.current) clearInterval(timer.current) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduce])
+
+  const kind = SLIDES[slide]
+  const copy = kind === 'leads'
+    ? { eyebrow: s.leads.eyebrow, words: s.leads.title.words, tail: s.leads.title.tail, lead: s.leads.lead, trust: s.leads.trust }
+    : { eyebrow: m.eyebrow, words: m.title.words, tail: m.title.tail, lead: kind === 'map' ? s.map.lead : m.lead, trust: m.trust }
+  const labels = [s.tabs.ledger, s.tabs.leads, s.tabs.map]
+
   return (
-    <section
-      ref={ref}
-      onPointerMove={(e) => {
-        if (reduce || e.pointerType !== 'mouse' || !ref.current) return
-        const r = ref.current.getBoundingClientRect()
-        ref.current.style.setProperty('--hx', `${e.clientX - r.left}px`)
-        ref.current.style.setProperty('--hy', `${e.clientY - r.top}px`)
-      }}
-      className="relative overflow-hidden pb-12 pt-10 sm:pb-16 sm:pt-16 lg:pb-20 lg:pt-20">
+    <section className="relative isolate overflow-hidden pb-8 pt-10 sm:pb-10 sm:pt-14 lg:pt-16">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="bg-waves-light absolute inset-0" />
-        <div className="glow-primary absolute -start-32 -top-10 size-[560px]" />
-        <div className="glow-accent absolute -end-24 top-24 size-[480px]" />
-        <div className="absolute inset-0 hidden opacity-70 md:block" style={{ background: 'radial-gradient(420px circle at var(--hx, 30%) var(--hy, 20%), var(--primary-glow), transparent 70%)' }} />
+        <div className="hx-aurora absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_50%,transparent)]" />
+        <div className="hx-dots absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_40%,transparent_92%)]" />
       </div>
-      <Container className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
-        <div>
-          <p className="card-solid mb-6 inline-flex items-center gap-2 !rounded-full px-3 py-1.5 text-xs font-semibold text-primary">
-            <span className="pulse-dot relative size-2 rounded-full bg-paid text-paid" aria-hidden />
-            {m.eyebrow}
-          </p>
-          <h1 className="t-hero text-foreground">
-            {lead.map((w, i) => (
-              <span key={i}>
-                <Word i={i} reduce={reduce}>{w}</Word>{joiner}
-              </span>
-            ))}
-            <Word i={lead.length} reduce={reduce} className="grad-text">{m.title.tail}</Word>
-          </h1>
-          <p className="t-lead measure mt-6 text-muted-foreground">
-            {m.lead}
-          </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Magnetic>
-              <ButtonLink href={DEMO_URL} size="lg" className="w-full sm:w-auto">
-                {m.cta.primary} <ArrowRight className="rtl:-scale-x-100" />
+      <Container>
+        <div key={kind} className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-10 lg:min-h-[600px]">
+          <div className="hx-lc flex flex-col items-start gap-6">
+            <p className="card-solid inline-flex items-center gap-2 !rounded-full px-3 py-1.5 text-xs font-semibold text-primary">
+              <span className="pulse-dot relative size-2 rounded-full bg-paid text-paid" aria-hidden />
+              {copy.eyebrow}
+            </p>
+            <h1 className="t-hero text-foreground">
+              {copy.words.join(joiner)}{joiner}
+              <span className="hx-mark">{copy.tail}</span>
+            </h1>
+            <p className="t-lead measure text-muted-foreground">{copy.lead}</p>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Magnetic>
+                <ButtonLink href={DEMO_URL} size="lg" className="w-full sm:w-auto">
+                  {m.cta.primary} <ArrowRight className="rtl:-scale-x-100" />
+                </ButtonLink>
+              </Magnetic>
+              <ButtonLink href={whatsappLink(common.whatsappMessage)} target="_blank" rel="noopener noreferrer" variant="secondary" size="lg">
+                <MessageCircle aria-hidden /> {m.cta.whatsapp}
               </ButtonLink>
-            </Magnetic>
-            <ButtonLink href="/#how" variant="secondary" size="lg">{m.cta.secondary}</ButtonLink>
+            </div>
+            <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted-foreground">
+              {copy.trust.map((t) => (
+                <span key={t} className="inline-flex items-center gap-1.5">
+                  <Check className="size-4 text-paid" aria-hidden /> {t}
+                </span>
+              ))}
+            </p>
           </div>
-          <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted-foreground">
-            {m.trust.map((t) => (
-              <span key={t} className="inline-flex items-center gap-1.5">
-                <Check className="size-4 text-paid" aria-hidden /> {t}
-              </span>
-            ))}
-            <a href={whatsappLink(common.whatsappMessage)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:underline">
-              <MessageCircle className="size-4" aria-hidden /> {m.cta.whatsapp}
-            </a>
-          </p>
+          <div>
+            {kind === 'ledger' && <HeroLedger m={s.ledger} status={common.status} />}
+            {kind === 'leads' && <HeroLeads m={s.leads} status={common.status} />}
+            {kind === 'map' && <HeroPlotMap m={s.map} />}
+          </div>
         </div>
-        <HeroPreview />
+        <div role="group" aria-label={s.pagerLabel} className="mt-4 flex justify-center gap-1">
+          {labels.map((label, i) => (
+            <button
+              key={label}
+              type="button"
+              aria-label={label}
+              aria-current={slide === i}
+              onClick={() => { setSlide(i); start() }}
+              className="grid size-11 place-items-center">
+              <span className={`relative block h-1 overflow-hidden rounded-full bg-[var(--border-strong)] transition-[width] duration-300 ${slide === i ? 'w-9' : 'w-3'}`}>
+                {slide === i && !reduce && <span key={`p${slide}`} className="hx-prog absolute inset-0 bg-foreground" />}
+                {slide === i && reduce && <span className="absolute inset-0 bg-foreground" />}
+              </span>
+            </button>
+          ))}
+        </div>
       </Container>
     </section>
   )

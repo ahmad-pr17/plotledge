@@ -9,7 +9,7 @@ import { CRM_INSTALL_URL, CRM_LOGIN_URL, DEMO_URL, trackedUrl, whatsappLink } fr
 export async function FinalCta() {
   const { finalCta: m, common } = await getMessages()
   return (
-    <Section id="start" tone="deep" className="contour overflow-hidden" containerClassName="text-center">
+    <Section id="start" tone="deep" className="hx-cta" containerClassName="text-center">
       <Reveal>
         <h2 className="t-h2 mx-auto max-w-3xl text-white">{m.title}</h2>
         <p className="t-lead measure mx-auto mt-5 text-emerald-100/80">

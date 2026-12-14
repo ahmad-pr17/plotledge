@@ -19,18 +19,17 @@ export function HowItWorks() {
   const reduce = useReducedMotion()
   const line = { initial: { scaleX: reduce ? 1 : 0 }, whileInView: { scaleX: 1 }, viewport: { once: true, margin: '0px 0px -20% 0px' }, transition: { duration: 1.4, ease: 'easeOut' as const } }
   return (
-    <Section id="how" tone="deep">
+    <Section id="how">
       <SectionHeading
-        tone="deep"
         eyebrow={m.eyebrow}
         title={m.title}
         description={m.description}
       />
       <ol className="relative mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
-        <div aria-hidden="true" className="absolute start-[16.6%] end-[16.6%] top-6 hidden h-px bg-white/15 md:block">
+        <div aria-hidden="true" className="absolute start-[16.6%] end-[16.6%] top-6 hidden h-px bg-border md:block">
           <motion.div className="h-full origin-left rtl:origin-right bg-amber-400" {...line} />
         </div>
-        <div aria-hidden="true" className="absolute bottom-6 start-6 top-6 w-px -translate-x-1/2 bg-white/15 md:hidden">
+        <div aria-hidden="true" className="absolute bottom-6 start-6 top-6 w-px -translate-x-1/2 bg-border md:hidden">
           <motion.div
             className="h-full origin-top bg-amber-400"
             initial={{ scaleY: reduce ? 1 : 0 }}
@@ -53,9 +52,9 @@ export function HowItWorks() {
                 {s.n}
               </motion.span>
               <div className="md:mt-6">
-                <Icon className="mb-3 hidden size-5 text-emerald-300 md:mx-auto md:block" aria-hidden="true" />
-                <h3 className="t-h3 text-white">{s.title}</h3>
-                <p className="mt-2 max-w-[34ch] leading-7 text-emerald-100/80 md:mx-auto">{s.desc}</p>
+                <Icon className="mb-3 hidden size-5 text-primary md:mx-auto md:block" aria-hidden="true" />
+                <h3 className="t-h3 text-foreground">{s.title}</h3>
+                <p className="mt-2 max-w-[34ch] leading-7 text-muted-foreground md:mx-auto">{s.desc}</p>
               </div>
             </Reveal>
           )

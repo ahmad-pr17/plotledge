@@ -35,7 +35,7 @@ export function Pricing({ rates }: { rates: Rates }) {
   useEffect(() => { setCurrency(detectCurrency(rates)) }, [rates])
 
   return (
-    <Section id="pricing" tone="alt" aria-labelledby="pricing-title">
+    <Section id="pricing" tone="alt" className="hx-hatch" aria-labelledby="pricing-title">
       <SectionHeading
         align="center"
         eyebrow={m.eyebrow}

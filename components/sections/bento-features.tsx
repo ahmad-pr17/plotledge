@@ -1,13 +1,11 @@
 'use client'
 
 import { motion, useReducedMotion } from 'motion/react'
-import { ClipboardList, Download, HandCoins, LayoutDashboard, Link2, Receipt, Users, type LucideIcon } from 'lucide-react'
-import { EASE } from '@/components/cards/fill-bar'
+import { ArrowRight, HandCoins, LayoutDashboard, Link2, Receipt } from 'lucide-react'
 import { Section } from '@/components/shared/container'
 import { Reveal } from '@/components/shared/reveal'
 import { SectionHeading } from '@/components/shared/section-heading'
-import { SpotlightCard } from '@/components/shared/spotlight-card'
-import { collectionsM, deal, plots, receipt } from '@/data/showcase'
+import { deal, plots, receipt } from '@/data/showcase'
 import { useMessages } from '@/i18n/client'
 import { cn } from '@/lib/utils'
 
@@ -17,14 +15,14 @@ const plotColor = { available: 'var(--paid)', booked: 'var(--pending)', sold: 'v
 function InventoryVisual() {
   const reduce = useReducedMotion()
   return (
-    <div className="grid grid-cols-10 gap-1.5 sm:grid-cols-[repeat(20,minmax(0,1fr))]" aria-hidden="true">
+    <div className="grid grid-cols-10 gap-1.5" aria-hidden="true">
       {plots.slice(0, 40).map((p, i) => (
         <motion.span
           key={p.id}
-          className="h-5 rounded-md"
-          style={{ background: plotColor[p.status], opacity: p.status === 'sold' ? 0.55 : 0.85 }}
+          className="h-4 rounded"
+          style={{ background: plotColor[p.status], opacity: p.status === 'sold' ? 0.55 : 0.9 }}
           initial={reduce ? false : { opacity: 0 }}
-          whileInView={{ opacity: p.status === 'sold' ? 0.55 : 0.85 }}
+          whileInView={{ opacity: p.status === 'sold' ? 0.55 : 0.9 }}
           viewport={inView}
           transition={{ duration: 0.4, delay: i * 0.015 }}
         />
@@ -42,7 +40,7 @@ function InstallmentsVisual() {
         return (
           <motion.span
             key={i}
-            className={cn('size-5 rounded-full border-2', state === 'later' && 'border-border')}
+            className="size-5 rounded-full border-2 border-border"
             style={{ background: state === 'paid' ? 'var(--paid)' : state === 'due' ? 'var(--pending)' : 'transparent', borderColor: state === 'paid' ? 'var(--paid)' : state === 'due' ? 'var(--pending)' : undefined }}
             initial={reduce ? false : { scale: 0.6, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
@@ -58,105 +56,54 @@ function InstallmentsVisual() {
 function ReceiptVisual() {
   const m = useMessages().features
   return (
-    <div className="rounded-xl border border-border bg-card p-3 text-xs" aria-hidden="true">
-      <div className="num flex items-center justify-between gap-2 font-semibold">
-        <span className="truncate">{receipt.id}</span>
-        <span className="rounded bg-paid-soft px-1.5 py-0.5 text-xs text-paid-ink">{m.visuals.paid}</span>
-      </div>
-      <div className="mt-2 space-y-1.5">
-        {[70, 52, 40].map((w, i) => (
-          <motion.div key={i} className="h-1.5 origin-left rtl:origin-right rounded-full bg-muted" style={{ width: `${w}%` }} initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={inView} transition={{ delay: 0.2 + i * 0.12, duration: 0.5, ease: EASE }} />
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function SlipVisual() {
-  return (
     <div className="flex flex-wrap items-center gap-2 text-xs" aria-hidden="true">
-      <span className="num rounded-lg border border-dashed border-[var(--border-strong)] bg-card px-2.5 py-1.5 font-medium">{receipt.slipRef}</span>
+      <span className="num rounded-lg bg-paid-soft px-2.5 py-1.5 font-semibold text-paid-ink">{receipt.id} · {m.visuals.paid}</span>
       <Link2 className="size-4 shrink-0 text-primary" />
+      <span className="num rounded-lg border border-dashed border-[var(--border-strong)] px-2.5 py-1.5 font-medium">{receipt.slipRef}</span>
       <span className="num rounded-lg bg-primary/10 px-2.5 py-1.5 font-semibold text-primary">{deal.plot}</span>
     </div>
   )
 }
 
-function InvestorVisual() {
-  const shares = [45, 30, 15, 10]
-  const colors = ['var(--chart-1)', 'var(--chart-3)', 'var(--chart-2)', 'var(--chart-4)']
-  return (
-    <div className="space-y-2" aria-hidden="true">
-      {shares.map((s, i) => (
-        <div key={i} className="flex items-center gap-2">
-          <motion.div className="h-2 origin-left rtl:origin-right rounded-full" style={{ width: `${s * 1.8}%`, background: colors[i] }} initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={inView} transition={{ delay: i * 0.1, duration: 0.7, ease: EASE }} />
-          <span className="num text-xs text-muted-foreground">{s}%</span>
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function ReportVisual() {
-  const m = useMessages().features
-  const max = Math.max(...collectionsM)
-  return (
-    <div className="flex items-end gap-4" aria-hidden="true">
-      <div dir="ltr" className="flex h-20 flex-1 items-end gap-1.5 rounded-xl border border-border bg-card p-3">
-        {collectionsM.map((v, i) => (
-          <motion.span key={i} className="w-full origin-bottom rounded-t bg-chart-1" style={{ height: `${(v / max) * 100}%` }} initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={inView} transition={{ delay: i * 0.08, duration: 0.6, ease: EASE }} />
-        ))}
-      </div>
-      <div className="flex flex-col gap-1.5 text-xs font-semibold">
-        {m.visuals.exportFormats.map((t) => (
-          <span key={t} className="rounded-md bg-primary/10 px-2.5 py-1 text-center text-primary">{t}</span>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-type Feature = { icon: LucideIcon; span: string; visual: React.ReactNode }
-
-const features: Feature[] = [
-  { icon: LayoutDashboard, span: 'lg:col-span-7', visual: <InventoryVisual /> },
-  { icon: HandCoins, span: 'lg:col-span-5', visual: <InstallmentsVisual /> },
-  { icon: Receipt, span: 'lg:col-span-4', visual: <ReceiptVisual /> },
-  { icon: ClipboardList, span: 'lg:col-span-4', visual: <SlipVisual /> },
-  { icon: Users, span: 'lg:col-span-4', visual: <InvestorVisual /> },
-  { icon: Download, span: 'lg:col-span-12', visual: <ReportVisual /> },
+const bold = [
+  { icon: LayoutDashboard, visual: <InventoryVisual /> },
+  { icon: HandCoins, visual: <InstallmentsVisual /> },
+  { icon: Receipt, visual: <ReceiptVisual /> },
 ]
 
+/** The three main features, bold, on a dark blueprint band. The rest of the product is in the header's Features menu. */
 export function BentoFeatures() {
-  const m = useMessages().features
+  const all = useMessages()
+  const m = all.features
   return (
-    <Section id="features">
-      <SectionHeading
-        eyebrow={m.eyebrow}
-        title={m.title}
-        description={m.description}
-      />
-      <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-12">
-        {features.map((f, i) => {
+    <Section id="features" tone="deep" className="hx-blueprint">
+      <SectionHeading tone="deep" eyebrow={m.eyebrow} title={m.title} description={m.description} />
+      <ul className="mt-12 grid gap-5 md:grid-cols-3">
+        {bold.map((f, i) => {
           const Icon = f.icon
           const text = m.items[i]
-          const wide = f.span === 'lg:col-span-12'
           return (
-            <Reveal as="li" key={f.span + i} delay={(i % 3) * 0.05} className={cn('flex', f.span, (i === 0 || wide) && 'md:col-span-2')}>
-              <SpotlightCard lift className={cn('flex w-full flex-col p-6 sm:p-7', wide && 'lg:grid lg:grid-cols-2 lg:items-center lg:gap-10')}>
-                <div>
-                  <span className="mb-4 grid size-11 place-items-center rounded-2xl bg-primary/10 text-primary">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="t-h3">{text.title}</h3>
-                  <p className="mt-2 max-w-[48ch] text-sm leading-6 text-muted-foreground">{text.desc}</p>
-                </div>
-                <div className={cn('mt-auto pt-6', wide && 'lg:mt-0 lg:pt-0')}>{f.visual}</div>
-              </SpotlightCard>
+            <Reveal as="li" key={i} delay={i * 0.08} className="flex">
+              <div className={cn('flex w-full flex-col rounded-3xl border border-white/15 bg-white/[.06] p-6 backdrop-blur-sm sm:p-7', i === 0 && 'md:border-amber-400/40')}>
+                <span className="mb-5 grid size-12 place-items-center rounded-2xl bg-amber-400 text-emerald-950">
+                  <Icon className="size-6" aria-hidden="true" />
+                </span>
+                <h3 className="t-h3 text-white">{text.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-emerald-100/80">{text.desc}</p>
+                <div className="mt-auto pt-6"><div className="rounded-2xl bg-card p-4">{f.visual}</div></div>
+              </div>
             </Reveal>
           )
         })}
       </ul>
+      <p className="mt-9 text-center">
+        <button
+          type="button"
+          onClick={() => { window.scrollTo({ top: 0, behavior: 'smooth' }); window.dispatchEvent(new Event('open-features-menu')) }}
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/10">
+          {all.megaMenu.browseAll} <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden />
+        </button>
+      </p>
     </Section>
   )
 }
