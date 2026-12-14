@@ -1,10 +1,9 @@
 // Production origin used for canonical URLs, sitemap and structured data.
-// Set NEXT_PUBLIC_SITE_URL to the custom domain; otherwise Vercel's production URL is used.
-const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL
+// It is the real domain even when the env var is not set, so a missing setting can never publish a *.vercel.app address
+// to search engines. Override with NEXT_PUBLIC_SITE_URL (for example http://localhost:3000 in .env.local).
+const DEFAULT_SITE_URL = 'https://www.plotledge.com'
 
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? (vercelHost ? `https://${vercelHost}` : 'http://localhost:3000')
-).replace(/\/$/, '')
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, '')
 
 export const SITE_NAME = 'Plot Ledge'
 export const SITE_TITLE = 'Plot Management Software for Property Dealers'

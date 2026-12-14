@@ -13,7 +13,10 @@ export function pageAlternates(locale: Locale, path: string): NonNullable<Metada
   return { canonical: localePath(locale, path), languages }
 }
 
-/** Open Graph fields that depend on the language. */
+/** Share card used by every page. A page that sets its own openGraph drops the file-based image, so it is listed here. */
+export const OG_IMAGE = { url: '/opengraph-image', width: 1200, height: 630, alt: 'Plot Ledge: plot management software for property dealers' }
+
+/** Open Graph fields that depend on the language, plus the share image. */
 export function openGraphLocale(locale: Locale) {
-  return { locale: LOCALE_META[locale].ogLocale, alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => LOCALE_META[l].ogLocale) }
+  return { locale: LOCALE_META[locale].ogLocale, alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => LOCALE_META[l].ogLocale), images: [OG_IMAGE] }
 }
