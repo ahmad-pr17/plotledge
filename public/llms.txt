@@ -22,6 +22,9 @@ exportable reports for property dealers and housing societies.
 - [How to choose installment management software in Pakistan](https://www.plotledge.com/guides/how-to-choose-installment-management-software-in-pakistan)
 - [Real estate CRM vs ERP: what a plot dealer actually needs](https://www.plotledge.com/guides/real-estate-crm-vs-erp-for-plot-dealers)
 - [How to track plot file transfers and ownership history](https://www.plotledge.com/guides/how-to-track-plot-file-transfers-and-ownership-history)
+- [Plot installment schedule template: columns, formulas and mistakes to avoid](https://www.plotledge.com/guides/plot-installment-schedule-template)
+- [Plot Ledge vs Excel: which is better for a property dealer?](https://www.plotledge.com/guides/plot-ledge-vs-excel-for-property-dealers)
+- [How to verify bank slips and payment proofs](https://www.plotledge.com/guides/how-to-verify-bank-slips-and-payment-proofs)
 
 ## Legal and trust
 

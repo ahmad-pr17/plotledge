@@ -41,7 +41,6 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: fullTitle, template: `%s | ${meta.siteName}` },
     description: meta.siteDescription,
     applicationName: meta.siteName,
-    keywords: meta.keywords,
     authors: [{ name: meta.siteName, url: SITE_URL }],
     creator: meta.siteName,
     publisher: meta.siteName,

@@ -14,6 +14,7 @@ const securityHeaders = [
 const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  experimental: { globalNotFound: true },
   devIndicators: false, // hides the dev-only route badge that sat over the hero preview
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]

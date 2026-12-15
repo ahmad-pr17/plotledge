@@ -6,9 +6,9 @@ import { localePath } from './path'
  * Canonical address plus the same page in every other language, so search engines show each visitor the right one.
  * Use in a page's metadata:  alternates: pageAlternates(locale, '/privacy')
  */
-export function pageAlternates(locale: Locale, path: string): NonNullable<Metadata['alternates']> {
+export function pageAlternates(locale: Locale, path: string, available: readonly Locale[] = LOCALES): NonNullable<Metadata['alternates']> {
   const languages: Record<string, string> = {}
-  for (const l of LOCALES) languages[LOCALE_META[l].htmlLang] = localePath(l, path)
+  for (const l of available) languages[LOCALE_META[l].htmlLang] = localePath(l, path)
   languages['x-default'] = localePath(DEFAULT_LOCALE, path)
   return { canonical: localePath(locale, path), languages }
 }

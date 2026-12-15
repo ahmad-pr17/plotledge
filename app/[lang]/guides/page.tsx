@@ -6,7 +6,7 @@ import { ButtonLink } from '@/components/shared/button-link'
 import { Container } from '@/components/shared/container'
 import { HeroBackdrop } from '@/components/shared/hero-backdrop'
 import { LocaleLink } from '@/components/shared/locale-link'
-import { guides } from '@/data/guides'
+import { guidesFor } from '@/data/guides'
 import { localePath } from '@/i18n/path'
 import { openGraphLocale, pageAlternates } from '@/i18n/seo'
 import { getLocale, getMessages } from '@/i18n/server'
@@ -28,6 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function GuidesPage() {
   const locale = await getLocale()
   const { guides: m, common } = await getMessages()
+  const guides = guidesFor(locale)
   const breadcrumbs = breadcrumbJsonLd([
     { name: m.breadcrumb.home, path: localePath(locale, '/') },
     { name: m.breadcrumb.guides, path: localePath(locale, '/guides') },

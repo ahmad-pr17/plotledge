@@ -1,4 +1,5 @@
 import type { Messages } from '@/i18n/messages'
+import more from './guidesMore'
 
 const guides: Messages['guides'] = {
   index: {
@@ -208,6 +209,7 @@ const guides: Messages['guides'] = {
         { type: 'p', text: 'منتقل شدہ پلاٹ کی قسط قبول کرنے سے پہلے پلاٹ کا ریکارڈ کھولیں اور موجودہ مالک کی تصدیق کریں۔ تیس سیکنڈ کی یہ جانچ رسید کسی غلط شخص کے نام کٹنے سے بچاتی ہے۔' },
       ],
     },
+    ...more,
   },
 }
 

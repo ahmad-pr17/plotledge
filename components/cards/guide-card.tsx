@@ -1,4 +1,4 @@
-import { ArrowRightLeft, ArrowUpRight, BookOpen, CalendarCheck, Clock, ListChecks, ReceiptText, Scale, ChartPie, type LucideIcon } from 'lucide-react'
+import { ArrowRightLeft, ArrowUpRight, BookOpen, CalendarCheck, Clock, ListChecks, ReceiptText, Scale, ChartPie, FileSpreadsheet, ShieldCheck, type LucideIcon } from 'lucide-react'
 import { LegalHeroArt } from '@/components/legal/legal-hero-art'
 import { LocaleLink } from '@/components/shared/locale-link'
 import type { Guide } from '@/data/guides'
@@ -14,6 +14,9 @@ const ICONS: Record<string, LucideIcon> = {
   'how-to-choose-installment-management-software-in-pakistan': ListChecks,
   'real-estate-crm-vs-erp-for-plot-dealers': Scale,
   'how-to-track-plot-file-transfers-and-ownership-history': ArrowRightLeft,
+  'plot-installment-schedule-template': FileSpreadsheet,
+  'plot-ledge-vs-excel-for-property-dealers': Scale,
+  'how-to-verify-bank-slips-and-payment-proofs': ShieldCheck,
 }
 const TONES = ['bg-emerald-50', 'bg-amber-50', 'bg-lime-50', 'bg-teal-50', 'bg-orange-50', 'bg-green-50']
 

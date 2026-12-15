@@ -1,10 +1,10 @@
 import type { MetadataRoute } from 'next'
-import { guides } from '@/data/guides'
+import { guideLocales, guides } from '@/data/guides'
 import { DEFAULT_LOCALE, LOCALE_META, LOCALES } from '@/i18n/config'
 import { localePath } from '@/i18n/path'
 import { SITE_URL } from '@/lib/site'
 
-type Page = { path: string; changeFrequency: 'monthly' | 'yearly'; priority: number; lastModified?: string }
+type Page = { path: string; changeFrequency: 'monthly' | 'yearly'; priority: number; lastModified?: string; locales?: readonly (typeof LOCALES)[number][] }
 
 // Every page is listed once per language, each entry pointing at its siblings so search engines serve the right language.
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/', changeFrequency: 'monthly', priority: 1, lastModified: latest },
     { path: '/contact', changeFrequency: 'yearly', priority: 0.7 },
     { path: '/guides', changeFrequency: 'monthly', priority: 0.7, lastModified: latest },
-    ...guides.map((g) => ({ path: `/guides/${g.slug}`, changeFrequency: 'yearly' as const, priority: 0.6, lastModified: g.date })),
+    ...guides.map((g) => ({ path: `/guides/${g.slug}`, changeFrequency: 'yearly' as const, priority: 0.6, lastModified: g.date, locales: guideLocales(g) })),
     { path: '/privacy', changeFrequency: 'yearly', priority: 0.2 },
     { path: '/cookie-policy', changeFrequency: 'yearly', priority: 0.2 },
     { path: '/refund-policy', changeFrequency: 'yearly', priority: 0.2 },
@@ -27,10 +27,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]
 
   return pages.flatMap((page) => {
+    const available = page.locales ?? LOCALES
     const languages: Record<string, string> = {}
-    for (const l of LOCALES) languages[LOCALE_META[l].htmlLang] = `${SITE_URL}${localePath(l, page.path)}`
+    for (const l of available) languages[LOCALE_META[l].htmlLang] = `${SITE_URL}${localePath(l, page.path)}`
     languages['x-default'] = `${SITE_URL}${localePath(DEFAULT_LOCALE, page.path)}`
-    return LOCALES.map((l) => ({
+    return available.map((l) => ({
       url: `${SITE_URL}${localePath(l, page.path)}`,
       lastModified: page.lastModified,
       changeFrequency: page.changeFrequency,

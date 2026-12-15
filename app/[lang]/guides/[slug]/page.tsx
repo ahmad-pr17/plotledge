@@ -9,8 +9,8 @@ import { ButtonLink } from '@/components/shared/button-link'
 import { Container } from '@/components/shared/container'
 import { HeroBackdrop } from '@/components/shared/hero-backdrop'
 import { LocaleLink } from '@/components/shared/locale-link'
-import { getGuide, guides } from '@/data/guides'
-import { LOCALE_META, LOCALES } from '@/i18n/config'
+import { getGuide, guideLocales, guidesFor, guides } from '@/data/guides'
+import { LOCALE_META } from '@/i18n/config'
 import { localePath } from '@/i18n/path'
 import { openGraphLocale, pageAlternates } from '@/i18n/seo'
 import { getLocale, getMessages } from '@/i18n/server'
@@ -21,7 +21,7 @@ import { DEMO_URL, SITE_NAME, SITE_URL, whatsappLink } from '@/lib/site'
 type Params = { params: Promise<{ slug: string }> }
 
 export function generateStaticParams() {
-  return LOCALES.flatMap((lang) => guides.map((g) => ({ lang, slug: g.slug })))
+  return guides.flatMap((g) => guideLocales(g).map((lang) => ({ lang, slug: g.slug })))
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -29,14 +29,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const guide = getGuide(slug)
   if (!guide) return {}
   const locale = await getLocale()
+  if (!guideLocales(guide).includes(locale)) return {}
   const { guides: m } = await getMessages()
   const article = m.articles[slug]
   const path = `/guides/${guide.slug}`
   return {
     title: article.title,
     description: article.description,
-    keywords: article.keywords,
-    alternates: pageAlternates(locale, path),
+    alternates: pageAlternates(locale, path, guideLocales(guide)),
     openGraph: { type: 'article', title: article.title, description: article.description, publishedTime: guide.date, modifiedTime: guide.date, section: m.breadcrumb.guides, authors: [SITE_NAME], url: localePath(locale, path), ...openGraphLocale(locale) },
     twitter: { card: 'summary_large_image', title: article.title, description: article.description },
   }
@@ -50,22 +50,23 @@ export default async function GuidePage({ params }: Params) {
   if (!guide) notFound()
 
   const locale = await getLocale()
+  if (!guideLocales(guide).includes(locale)) notFound()
   const { guides: m, common, legal } = await getMessages()
   const article = m.articles[slug]
   const path = `/guides/${guide.slug}`
-  const related = guides.filter((g) => g.slug !== guide.slug).slice(0, 3)
+  const related = guidesFor(locale).filter((g) => g.slug !== guide.slug).slice(0, 3)
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: article.title,
     description: article.description,
+    keywords: article.keywords,
     inLanguage: LOCALE_META[locale].htmlLang,
     datePublished: guide.date,
     dateModified: guide.date,
     image: [`${SITE_URL}/opengraph-image`],
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${localePath(locale, path)}` },
     isPartOf: { '@id': `${SITE_URL}/#website` },
-    keywords: article.keywords,
     wordCount: article.body.reduce((n, b) => n + ('text' in b ? b.text : 'items' in b ? b.items.join(' ') : '').split(/\s+/).filter(Boolean).length, 0),
     author: { '@id': `${SITE_URL}/#organization` },
     publisher: { '@id': `${SITE_URL}/#organization` },

@@ -1,6 +1,8 @@
 // English text for the 'guides' namespace (server-only). See docs/i18n.md.
 // Articles are keyed by slug; their bodies are typed blocks. Inline <b>bold</b> is allowed inside 'p', 'ul', 'ol' and 'callout' text.
 
+import more from './guidesMore'
+
 export type GuideBlock =
   | { type: 'p'; text: string }
   | { type: 'h2'; text: string }
@@ -232,6 +234,7 @@ const guides: GuidesMessages = {
         { type: 'p', text: 'Before accepting an installment on a plot that has been transferred, open the plot record and confirm the current owner. A thirty-second check prevents a payment being receipted to the wrong person.' },
       ],
     },
+    ...more,
   },
 }
 
