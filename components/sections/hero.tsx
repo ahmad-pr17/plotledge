@@ -14,14 +14,14 @@ const SLIDE_MS = 7000
 const SLIDES = ['ledger', 'leads', 'map'] as const
 
 // How the old slide leaves. The matching entrance for the card is the .hx-arrive-N class in globals.css.
-const EXITS = [
+export const EXITS = [
   { opacity: 0, rotateY: 28, x: -50, scale: 0.94, filter: 'blur(6px)' },
   { opacity: 0, y: -40, scale: 0.96, filter: 'blur(8px)' },
   { opacity: 0, scale: 1.1, filter: 'blur(12px)' },
   { opacity: 0, x: -120, rotate: -3 },
   { opacity: 0, y: 40, rotateX: 18, scale: 0.94 },
 ]
-const exitVariants = { exit: (n: number) => EXITS[n] }
+export const exitVariants = { exit: (n: number) => EXITS[n] }
 
 export function Hero() {
   const all = useMessages()
