@@ -13,6 +13,16 @@ import { HeroLeads, HeroLedger, HeroPlotMap } from './hero-visuals'
 const SLIDE_MS = 7000
 const SLIDES = ['ledger', 'leads', 'map'] as const
 
+// How the old slide leaves. The matching entrance for the card is the .hx-arrive-N class in globals.css.
+const EXITS = [
+  { opacity: 0, rotateY: 28, x: -50, scale: 0.94, filter: 'blur(6px)' },
+  { opacity: 0, y: -40, scale: 0.96, filter: 'blur(8px)' },
+  { opacity: 0, scale: 1.1, filter: 'blur(12px)' },
+  { opacity: 0, x: -120, rotate: -3 },
+  { opacity: 0, y: 40, rotateX: 18, scale: 0.94 },
+]
+const exitVariants = { exit: (n: number) => EXITS[n] }
+
 export function Hero() {
   const all = useMessages()
   const m = all.hero
@@ -23,11 +33,20 @@ export function Hero() {
   const reduce = useReducedMotion()
   const [slide, setSlide] = useState(0)
   const timer = useRef<ReturnType<typeof setInterval> | null>(null)
+  const [fx, setFx] = useState(0)
+  const fxRef = useRef(0)
+  // A different random transition each time, never the same one twice in a row.
+  const pickFx = () => {
+    let n = Math.floor(Math.random() * EXITS.length)
+    if (n === fxRef.current) n = (n + 1) % EXITS.length
+    fxRef.current = n
+    setFx(n)
+  }
 
   const start = () => {
     if (timer.current) clearInterval(timer.current)
     if (reduce) return
-    timer.current = setInterval(() => setSlide((n) => (n + 1) % SLIDES.length), SLIDE_MS)
+    timer.current = setInterval(() => { pickFx(); setSlide((n) => (n + 1) % SLIDES.length) }, SLIDE_MS)
   }
   useEffect(() => {
     start()
@@ -48,12 +67,14 @@ export function Hero() {
         <div className="hx-dots absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_40%,transparent_92%)]" />
       </div>
       <Container>
-        <AnimatePresence mode="wait" initial={false}>
+        <AnimatePresence mode="wait" initial={false} custom={fx}>
         <motion.div
           key={kind}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={reduce ? { opacity: 0 } : { opacity: 0, y: -18, scale: 0.97, filter: 'blur(6px)' }}
+          custom={fx}
+          variants={reduce ? { exit: { opacity: 0 } } : exitVariants}
+          exit="exit"
           transition={{ duration: 0.32, ease: 'easeIn' }}
           className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-10 lg:min-h-[600px]">
           <div className="hx-lc flex flex-col items-start gap-6">
@@ -84,7 +105,7 @@ export function Hero() {
               ))}
             </p>
           </div>
-          <div className="hx-arrive">
+          <div className={`hx-arrive-${fx}`}>
             {kind === 'ledger' && <HeroLedger m={s.ledger} status={common.status} />}
             {kind === 'leads' && <HeroLeads m={s.leads} status={common.status} />}
             {kind === 'map' && <HeroPlotMap m={s.map} />}
@@ -98,7 +119,7 @@ export function Hero() {
               type="button"
               aria-label={label}
               aria-current={slide === i}
-              onClick={() => { setSlide(i); start() }}
+              onClick={() => { if (i !== slide) pickFx(); setSlide(i); start() }}
               className="grid size-11 place-items-center">
               <span className={`relative block h-1 overflow-hidden rounded-full bg-[var(--border-strong)] transition-[width] duration-300 ${slide === i ? 'w-9' : 'w-3'}`}>
                 {slide === i && !reduce && <span key={`p${slide}`} className="hx-prog absolute inset-0 bg-foreground" />}

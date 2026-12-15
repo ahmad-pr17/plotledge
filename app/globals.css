@@ -532,7 +532,16 @@ html[data-cta-bar] .chat-teaser { bottom: 8.25rem; }
 }
 .hx-gloss-d::after { background: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / .28) 50%, transparent 62%) -140% 0 / 70% 100% no-repeat; }
 @keyframes hx-shine { 0%, 55% { background-position: -140% 0; } 100% { background-position: 240% 0; } }
-/* Card arrives turning in from the side, with a short flash of light. */
-.hx-arrive { animation: hx-arrive .85s cubic-bezier(.2,.8,.2,1) backwards; transform-origin: 30% 50%; }
-@keyframes hx-arrive { from { opacity: 0; transform: perspective(1400px) rotateY(-38deg) rotateX(8deg) translateX(60px) scale(.92); } }
+/* The new card arrives in one of five ways, matching the exits in hero.tsx. */
+[class*='hx-arrive-'] { animation-duration: .85s; animation-timing-function: cubic-bezier(.2,.8,.2,1); animation-fill-mode: backwards; }
+.hx-arrive-0 { animation-name: hx-a0; transform-origin: 30% 50%; }
+.hx-arrive-1 { animation-name: hx-a1; }
+.hx-arrive-2 { animation-name: hx-a2; }
+.hx-arrive-3 { animation-name: hx-a3; }
+.hx-arrive-4 { animation-name: hx-a4; animation-timing-function: cubic-bezier(.3,1.4,.5,1); animation-duration: 1s; }
+@keyframes hx-a0 { from { opacity: 0; transform: perspective(1400px) rotateY(-38deg) rotateX(8deg) translateX(60px) scale(.92); } }
+@keyframes hx-a1 { from { opacity: 0; filter: blur(8px); transform: translateY(70px) scale(.94); } }
+@keyframes hx-a2 { from { opacity: 0; filter: blur(10px); transform: scale(.78) rotate(-4deg); } }
+@keyframes hx-a3 { from { opacity: 0; transform: perspective(1400px) translateX(120px) rotateY(24deg); } }
+@keyframes hx-a4 { from { opacity: 0; transform: perspective(1400px) translateY(-80px) rotateX(24deg) scale(.9); } }
 @media (prefers-reduced-motion: reduce) { .hx-gloss::after { display: none; } }
