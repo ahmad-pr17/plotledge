@@ -1,11 +1,10 @@
 import dynamic from 'next/dynamic'
-import { BentoFeatures } from '@/components/sections/bento-features'
 import { FinalCta } from '@/components/sections/final-cta'
 import { FloatingActions } from '@/components/sections/floating-actions'
 import { Footer } from '@/components/sections/footer'
 import { Hero } from '@/components/sections/hero'
-import { HowItWorks } from '@/components/sections/how-it-works'
 import { Navbar } from '@/components/sections/navbar'
+import { StickyQr } from '@/components/sections/sticky-qr'
 import { ProblemSolution } from '@/components/sections/problem-solution'
 import { faqJsonLd, jsonLdString } from '@/lib/jsonld'
 import { getMessages } from '@/i18n/server'
@@ -25,14 +24,13 @@ export default async function Page() {
       <main id="content">
         <Hero />
         <ProblemSolution />
-        <BentoFeatures />
-        <HowItWorks />
         <Pricing rates={rates} />
         <Faq />
         <FinalCta />
       </main>
       <Footer />
       <FloatingActions />
+      <StickyQr />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(m.faq.items)) }} />
     </>
   )

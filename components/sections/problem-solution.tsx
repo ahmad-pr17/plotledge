@@ -25,8 +25,9 @@ export async function ProblemSolution() {
   )
   const rows = installments.filter((i) => ['i1', 'i2', 'i5', 'i7'].includes(i.id))
   return (
-    <Section id="problem" tone="alt">
+    <Section id="problem" tone="deep" className="hx-flat">
       <SectionHeading
+        tone="deep"
         eyebrow={m.eyebrow}
         title={m.title}
         description={m.description}

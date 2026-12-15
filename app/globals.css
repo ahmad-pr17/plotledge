@@ -492,12 +492,12 @@ html[data-cta-bar] .chat-teaser { bottom: 8.25rem; }
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: repeating-linear-gradient(135deg, rgb(15 81 50 / .06) 0 1px, transparent 1px 14px);
 }
-.hx-cta { position: relative; isolation: isolate; overflow: hidden; background: #0a6b4b !important; }
-.hx-cta::before {
-  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(45% 70% at 12% 100%, rgb(251 191 36 / .4), transparent 70%),
-    linear-gradient(rgb(255 255 255 / .06) 1px, transparent 1px) 0 0 / 56px 56px,
-    linear-gradient(90deg, rgb(255 255 255 / .06) 1px, transparent 1px) 0 0 / 80px 80px;
+.hx-cta { position: relative; isolation: isolate; overflow: hidden; }
+
+/* Dark green band with only a soft glow: no grid or wave lines. */
+.on-deep.bg-deep.hx-flat {
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(22,163,74,.28), transparent 58%);
 }
-.hx-cta::after { display: none; }
+/* Closing call to action: same moving glow and dots as the hero, so the page ends where it began. */
+.hx-cta { background: transparent !important; }
+.hx-cta::before { background: none; }

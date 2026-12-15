@@ -18,8 +18,7 @@ export async function Footer() {
     {
       heading: f.product.heading,
       links: [
-        { label: f.product.features, href: '/#features' },
-        { label: f.product.how, href: '/#how' },
+        { label: f.product.features, href: '/#problem' },
         { label: f.product.pricing, href: '/#pricing' },
         { label: f.product.faq, href: '/#faq' },
       ],

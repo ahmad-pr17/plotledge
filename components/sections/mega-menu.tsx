@@ -21,7 +21,7 @@ export function MegaMenuPanel({ onNavigate }: { onNavigate: () => void }) {
           {g.items.map((it, ii) => {
             const Icon = MEGA_MENU_ICONS[gi][ii]
             return (
-              <LocaleLink key={it.title} href="/#features" onClick={onNavigate} className="group -mx-2 flex items-start gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-muted">
+              <LocaleLink key={it.title} href="/#problem" onClick={onNavigate} className="group -mx-2 flex items-start gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-muted">
                 <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-paid-soft text-paid-ink"><Icon className="size-[18px]" aria-hidden /></span>
                 <span className="flex flex-col">
                   <span className="text-[15px] font-semibold leading-snug text-foreground">{it.title}</span>
@@ -57,7 +57,7 @@ export function MegaMenuList({ onNavigate }: { onNavigate: () => void }) {
           <ul className="pb-3">
             {g.items.map((it) => (
               <li key={it.title}>
-                <LocaleLink href="/#features" onClick={onNavigate} className="flex min-h-11 flex-col justify-center rounded-lg py-1.5">
+                <LocaleLink href="/#problem" onClick={onNavigate} className="flex min-h-11 flex-col justify-center rounded-lg py-1.5">
                   <span className="text-[15px] font-medium text-foreground">{it.title}</span>
                   <span className="text-[13px] text-muted-foreground">{it.desc}</span>
                 </LocaleLink>
