@@ -30,7 +30,7 @@ export function Tilt({ children, className, dark = false }: { children: React.Re
   }
   return (
     <div className="hx-persp">
-      <div ref={ref} onPointerMove={move} onPointerLeave={leave} className={cn('hx-tilt', className)}>
+      <div ref={ref} onPointerMove={move} onPointerLeave={leave} className={cn('hx-tilt', dark && 'hx-tilt-d', className)}>
         {children}
         <span aria-hidden className={cn('hx-gloss', dark && 'hx-gloss-d')} />
       </div>
