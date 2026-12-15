@@ -131,8 +131,8 @@ export function HeroLeads({ m, status }: { m: Slides['leads']; status: Status })
 }
 
 // A = open, S = sold, B = booked. Plot numbers run 101 to 140 across eight columns.
-const PLOT_ROWS = ['SSSSBSAS', 'SSSBSSAB', 'SSBAABSS', 'SBSSSASB', 'BSAASBSS']
-const SELECTED = 9
+export const PLOT_ROWS = ['SSSSBSAS', 'SSSBSSAB', 'SSBAABSS', 'SBSSSASB', 'BSAASBSS']
+export const SELECTED = 9
 
 /** Slide 3: a block of plots with one buyer's card on top. */
 export function HeroPlotMap({ m }: { m: Slides['map'] }) {

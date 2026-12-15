@@ -21,6 +21,7 @@ import policies from './policies'
 import meta from './meta'
 import heroSlides from './heroSlides'
 import megaMenu from './megaMenu'
+import whyTabs from './whyTabs'
 
-const en = { common, hero, trust, problem, features, how, finalCta, showcase, roles, calculator, testimonials, security, pricing, faq, contact, chat, guides, legal, policies, meta, heroSlides, megaMenu }
+const en = { common, hero, trust, problem, features, how, finalCta, showcase, roles, calculator, testimonials, security, pricing, faq, contact, chat, guides, legal, policies, meta, heroSlides, megaMenu, whyTabs }
 export default en

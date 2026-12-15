@@ -554,3 +554,4 @@ html[data-cta-bar] .chat-teaser { bottom: 8.25rem; }
 @keyframes hx-a3 { from { opacity: 0; transform: perspective(1400px) translateX(120px) rotateY(24deg); } }
 @keyframes hx-a4 { from { opacity: 0; transform: perspective(1400px) translateY(-80px) rotateX(24deg) scale(.9); } }
 @media (prefers-reduced-motion: reduce) { .hx-gloss::after { display: none; } }
+@keyframes hx-grow { from { transform: scaleY(0); } }

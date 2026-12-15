@@ -23,6 +23,7 @@ import meta from './meta'
 // Not translated yet: English text until these two are written.
 import heroSlides from '../en/heroSlides'
 import megaMenu from '../en/megaMenu'
+import whyTabs from '../en/whyTabs'
 
-const ar: Messages = { common, hero, trust, problem, features, how, finalCta, showcase, roles, calculator, testimonials, security, pricing, faq, contact, chat, guides, legal, policies, meta, heroSlides, megaMenu }
+const ar: Messages = { common, hero, trust, problem, features, how, finalCta, showcase, roles, calculator, testimonials, security, pricing, faq, contact, chat, guides, legal, policies, meta, heroSlides, megaMenu, whyTabs }
 export default ar

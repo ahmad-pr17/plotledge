@@ -3,6 +3,7 @@ import { Reveal } from '@/components/shared/reveal'
 import { Section } from '@/components/shared/container'
 import { SectionHeading } from '@/components/shared/section-heading'
 import { Tilt } from './hero-tilt'
+import { WhyTabs } from './why-tabs'
 import { installments, receipt } from '@/data/showcase'
 import { getLocale, getMessages } from '@/i18n/server'
 import { CURRENCY_PREFIX } from '@/lib/format'
@@ -25,15 +26,8 @@ export async function ProblemSolution() {
     </span>
   )
   const rows = installments.filter((i) => ['i1', 'i2', 'i5', 'i7'].includes(i.id))
-  return (
-    <Section id="problem" tone="deep" className="hx-flat">
-      <SectionHeading
-        tone="deep"
-        eyebrow={m.eyebrow}
-        title={m.title}
-        description={m.description}
-      />
-      <div className="relative mt-12 grid gap-8 lg:grid-cols-2 lg:gap-14">
+  const ledgerPanel = (
+      <div className="relative grid gap-8 lg:grid-cols-2 lg:gap-14">
         <div aria-hidden className="absolute start-1/2 top-1/2 z-10 hidden size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-amber-400 text-emerald-950 shadow-[0_10px_30px_-8px_rgb(251_191_36/.7)] ring-8 ring-[#073b2c] lg:grid rtl:translate-x-1/2"><ArrowRight className="size-6 rtl:-scale-x-100" /></div>
         <Reveal>
           <div className="card-solid h-full p-6 transition-transform duration-300 sm:p-8 lg:-rotate-[1.2deg] lg:hover:rotate-0">
@@ -94,6 +88,16 @@ export async function ProblemSolution() {
           </Tilt>
         </Reveal>
       </div>
+  )
+  return (
+    <Section id="problem" tone="deep" className="hx-flat">
+      <SectionHeading
+        tone="deep"
+        eyebrow={m.eyebrow}
+        title={m.title}
+        description={m.description}
+      />
+      <WhyTabs ledger={ledgerPanel} />
     </Section>
   )
 }
