@@ -1,6 +1,6 @@
 'use client'
 
-import { useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, MessageCircle } from 'lucide-react'
 import { ButtonLink } from '@/components/shared/button-link'
@@ -48,7 +48,14 @@ export function Hero() {
         <div className="hx-dots absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_40%,transparent_92%)]" />
       </div>
       <Container>
-        <div key={kind} className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-10 lg:min-h-[600px]">
+        <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={kind}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, y: -18, scale: 0.97, filter: 'blur(6px)' }}
+          transition={{ duration: 0.32, ease: 'easeIn' }}
+          className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-10 lg:min-h-[600px]">
           <div className="hx-lc flex flex-col items-start gap-6">
             <p className="card-solid inline-flex items-center gap-2 !rounded-full px-3 py-1.5 text-xs font-semibold text-primary">
               <span className="pulse-dot relative size-2 rounded-full bg-paid text-paid" aria-hidden />
@@ -77,12 +84,13 @@ export function Hero() {
               ))}
             </p>
           </div>
-          <div>
+          <div className="hx-arrive">
             {kind === 'ledger' && <HeroLedger m={s.ledger} status={common.status} />}
             {kind === 'leads' && <HeroLeads m={s.leads} status={common.status} />}
             {kind === 'map' && <HeroPlotMap m={s.map} />}
           </div>
-        </div>
+        </motion.div>
+        </AnimatePresence>
         <div role="group" aria-label={s.pagerLabel} className="mt-4 flex justify-center gap-1">
           {labels.map((label, i) => (
             <button

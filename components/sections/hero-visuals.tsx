@@ -2,6 +2,7 @@ import { Bell, MessageCircle, Receipt } from 'lucide-react'
 import type { Messages } from '@/i18n/messages'
 import { fmt } from '@/i18n/text'
 import { cn } from '@/lib/utils'
+import { Tilt } from './hero-tilt'
 
 type Slides = Messages['heroSlides']
 type Status = Messages['common']['status']
@@ -22,6 +23,7 @@ export function HeroLedger({ m, status }: { m: Slides['ledger']; status: Status 
   ]
   return (
     <div className="relative pb-14 ps-0 sm:ps-6" dir="ltr">
+      <Tilt className="rounded-2xl">
       <div className="card-solid overflow-hidden !rounded-2xl shadow-[0_24px_60px_-28px_rgb(6_56_42/.35)]">
         <div className="flex items-center justify-between border-b border-border bg-card/70 px-5 py-4">
           <div>
@@ -60,10 +62,11 @@ export function HeroLedger({ m, status }: { m: Slides['ledger']; status: Status 
           ))}
         </div>
       </div>
-      <div className="hx-flt absolute -start-2 bottom-0 flex items-center gap-3 rounded-xl bg-deep px-4 py-3 text-white shadow-xl sm:-start-4">
+      <div className="hx-z absolute -bottom-14 -start-2 sm:-start-4"><div className="hx-flt flex items-center gap-3 rounded-xl bg-deep px-4 py-3 text-white shadow-xl">
         <span className="grid size-9 place-items-center rounded-lg bg-amber-400 text-emerald-950"><Receipt className="size-4" aria-hidden /></span>
         <div><p className="text-sm font-semibold">{m.receipt}</p><p className="font-mono text-xs text-emerald-200/80">{m.receiptSub}</p></div>
-      </div>
+      </div></div>
+      </Tilt>
     </div>
   )
 }
@@ -75,6 +78,7 @@ export function HeroLeads({ m, status }: { m: Slides['leads']; status: Status })
   void status
   return (
     <div className="relative pb-10 pe-0 pt-4 sm:pe-4">
+      <Tilt className="rounded-2xl">
       <div className="card-solid overflow-hidden !rounded-2xl shadow-[0_30px_60px_-30px_rgb(6_56_42/.4)]">
         <div className="flex items-center justify-between border-b border-border bg-card/70 px-5 py-4">
           <div>
@@ -114,13 +118,14 @@ export function HeroLeads({ m, status }: { m: Slides['leads']; status: Status })
           ))}
         </div>
       </div>
-      <div className="hx-flt absolute end-0 top-0 flex items-center gap-2.5 rounded-xl bg-amber-400 px-3.5 py-2.5 text-emerald-950 shadow-lg">
+      <div className="hx-z absolute -top-4 end-0 sm:-end-4"><div className="hx-flt flex items-center gap-2.5 rounded-xl bg-amber-400 px-3.5 py-2.5 text-emerald-950 shadow-lg">
         <Bell className="size-[18px]" aria-hidden />
         <div><p className="text-sm font-bold leading-tight">{m.followups}</p><p className="font-mono text-xs">{m.followupsSub}</p></div>
-      </div>
-      <div className="hx-pop absolute -start-2 bottom-0 flex items-center gap-2.5 rounded-xl bg-deep px-4 py-3 text-sm text-white shadow-xl [--d:1.6s] sm:-start-4">
+      </div></div>
+      <div className="hx-z absolute -bottom-10 -start-2 sm:-start-4"><div className="hx-pop flex items-center gap-2.5 rounded-xl bg-deep px-4 py-3 text-sm text-white shadow-xl [--d:1.6s]">
         <span className="hx-blink size-2 rounded-full bg-emerald-300" aria-hidden />{m.converted}
-      </div>
+      </div></div>
+      </Tilt>
     </div>
   )
 }
@@ -134,6 +139,7 @@ export function HeroPlotMap({ m }: { m: Slides['map'] }) {
   const cells = PLOT_ROWS.join('').split('')
   return (
     <div className="relative pt-4 sm:pe-4" dir="ltr">
+      <Tilt dark className="rounded-3xl">
       <div className="relative rounded-3xl bg-[#06382a] p-5 pb-4 shadow-[0_36px_70px_-34px_rgb(6_56_42/.6)] sm:p-6 sm:pb-5">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div>
@@ -181,10 +187,11 @@ export function HeroPlotMap({ m }: { m: Slides['map'] }) {
           </div>
         </div>
       </div>
-      <div className="hx-flt absolute end-0 top-0 flex items-center gap-2.5 rounded-xl bg-amber-400 px-3.5 py-2.5 text-emerald-950 shadow-lg">
+      <div className="hx-z absolute -top-4 end-0 sm:-end-4"><div className="hx-flt flex items-center gap-2.5 rounded-xl bg-amber-400 px-3.5 py-2.5 text-emerald-950 shadow-lg">
         <Receipt className="size-[18px]" aria-hidden />
         <div><p className="text-sm font-bold leading-tight">{m.receipt}</p><p className="font-mono text-xs">{m.receiptSub}</p></div>
-      </div>
+      </div></div>
+      </Tilt>
     </div>
   )
 }
