@@ -1,7 +1,8 @@
-import { ImageIcon, MessageSquareWarning, Receipt, Sheet } from 'lucide-react'
+import { ArrowRight, CheckCircle2, ImageIcon, MessageSquareWarning, Receipt, Sheet } from 'lucide-react'
 import { Reveal } from '@/components/shared/reveal'
 import { Section } from '@/components/shared/container'
 import { SectionHeading } from '@/components/shared/section-heading'
+import { Tilt } from './hero-tilt'
 import { installments, receipt } from '@/data/showcase'
 import { getLocale, getMessages } from '@/i18n/server'
 import { CURRENCY_PREFIX } from '@/lib/format'
@@ -32,9 +33,10 @@ export async function ProblemSolution() {
         title={m.title}
         description={m.description}
       />
-      <div className="mt-12 grid gap-6 lg:grid-cols-2">
+      <div className="relative mt-12 grid gap-8 lg:grid-cols-2 lg:gap-14">
+        <div aria-hidden className="absolute start-1/2 top-1/2 z-10 hidden size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-amber-400 text-emerald-950 shadow-[0_10px_30px_-8px_rgb(251_191_36/.7)] ring-8 ring-[#073b2c] lg:grid rtl:translate-x-1/2"><ArrowRight className="size-6 rtl:-scale-x-100" /></div>
         <Reveal>
-          <div className="card-solid h-full p-6 sm:p-8">
+          <div className="card-solid h-full p-6 transition-transform duration-300 sm:p-8 lg:-rotate-[1.2deg] lg:hover:rotate-0">
             <p className="flex items-center gap-2 text-sm font-semibold text-overdue-ink"><MessageSquareWarning className="size-4" aria-hidden /> {m.messy.heading}</p>
             <div className="mt-5 overflow-hidden rounded-xl border border-border bg-background">
               <div className="flex items-center gap-2 border-b border-border bg-muted px-3 py-2 text-xs text-muted-foreground" dir="ltr"><Sheet className="size-3.5" aria-hidden /> payments_FINAL_v7(1).xlsx</div>
@@ -42,24 +44,25 @@ export async function ProblemSolution() {
                 <tbody>
                   {m.messy.rows.map((r, i) => (
                     <tr key={i} className="border-b border-border last:border-0">
-                      {r.map((c, j) => <td key={j} className="px-3 py-2.5 text-muted-foreground">{c || <span className="text-overdue-ink">?</span>}</td>)}
+                      {r.map((c, j) => <td key={j} className={cn('px-3 py-2.5 text-muted-foreground', c.includes('?') && 'underline decoration-wavy decoration-overdue/60 decoration-1 underline-offset-4')}>{c || <span className="text-overdue-ink underline decoration-wavy decoration-1 underline-offset-4">?</span>}</td>)}
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
             <ul className="mt-5 flex flex-wrap gap-2" aria-hidden>
-              {shots.map((label) => (
-                <li key={label} className="flex items-center gap-2 rounded-lg border border-border bg-muted px-3 py-2 text-xs text-muted-foreground">
+              {shots.map((label, i) => (
+                <li key={label} className={cn('flex items-center gap-2 rounded-lg border border-border bg-muted px-3 py-2 text-xs text-muted-foreground shadow-sm', ['-rotate-2', 'rotate-1', '-rotate-1'][i])}>
                   <ImageIcon className="size-3.5" /> {label}
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-sm leading-6 text-muted-foreground">{m.messy.quote}</p>
+            <p className="mt-5 max-w-[92%] rounded-2xl rounded-es-sm bg-[#e3f5e8] px-4 py-3 text-sm italic leading-6 text-[#0b3d22] shadow-sm">{m.messy.quote}</p>
           </div>
         </Reveal>
         <Reveal delay={0.08}>
-          <div className="card-glass h-full p-6 sm:p-8">
+          <Tilt className="h-full rounded-2xl">
+          <div className="card-solid h-full !rounded-2xl p-6 sm:p-8">
             <p className="flex items-center gap-2 text-sm font-semibold text-paid-ink"><Receipt className="size-4" aria-hidden /> {m.clear.heading}</p>
             <div className="mt-5 overflow-hidden rounded-xl border border-border bg-card">
               <table className="w-full text-start text-sm">
@@ -79,7 +82,8 @@ export async function ProblemSolution() {
               </table>
             </div>
             <div className="mt-5 flex items-center justify-between gap-3 rounded-xl bg-paid-soft px-4 py-3 text-sm">
-              <div>
+              <CheckCircle2 className="size-6 shrink-0 text-paid" aria-hidden />
+              <div className="me-auto">
                 <p className="font-semibold text-paid-ink">{m.clear.receiptIssued}</p>
                 <p className="num text-xs text-paid-ink/80">{receipt.id}</p>
               </div>
@@ -87,6 +91,7 @@ export async function ProblemSolution() {
             </div>
             <p className="mt-5 text-sm leading-6 text-muted-foreground">{m.clear.note}</p>
           </div>
+          </Tilt>
         </Reveal>
       </div>
     </Section>

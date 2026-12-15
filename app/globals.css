@@ -503,7 +503,7 @@ html[data-cta-bar] .chat-teaser { bottom: 8.25rem; }
 .hx-cta::before { background: none; }
 
 /* ---------- Hero cards: 3D slab, glass gloss, hover lift ---------- */
-.hx-persp { perspective: 1400px; }
+.hx-persp { perspective: 1400px; height: 100%; }
 .hx-tilt {
   position: relative; transform-style: preserve-3d; transition: transform .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s ease;
   transform: rotateX(var(--rx, 5deg)) rotateY(var(--ry, -5deg));
