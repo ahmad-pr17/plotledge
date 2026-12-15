@@ -19,10 +19,9 @@ import guides from './guides'
 import legal from './legal'
 import policies from './policies'
 import meta from './meta'
-// Not translated yet: English text until these two are written.
-import heroSlides from '../en/heroSlides'
-import megaMenu from '../en/megaMenu'
-import whyTabs from '../en/whyTabs'
+import heroSlides from './heroSlides'
+import megaMenu from './megaMenu'
+import whyTabs from './whyTabs'
 
 const zh = { common, hero, trust, problem, features, how, finalCta, showcase, roles, calculator, testimonials, security, pricing, faq, contact, chat, guides, legal, policies, meta, heroSlides, megaMenu, whyTabs }
 export default zh

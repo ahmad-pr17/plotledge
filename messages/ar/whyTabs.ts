@@ -1,0 +1,51 @@
+import type { Messages } from '@/i18n/messages'
+const whyTabs: Messages['whyTabs'] = {
+  tabsLabel: 'اختر ميزة',
+  tabs: { ledger: 'سجل العميل', leads: 'لوحة العملاء المحتملين', plots: 'خريطة القطع', investors: 'المستثمرون', reports: 'التقارير' },
+  sample: 'بيانات تجريبية',
+  leads: {
+    beforeHeading: 'عملاء محتملون في خمسة صناديق وارد',
+    chips: ['رسائل نماذج Facebook', 'محادثات WhatsApp', 'الدفتر، صفحة 12'],
+    quote: '"من اتصل به؟" لا أحد يعرف.',
+    afterHeading: 'لوحة واحدة للعملاء المحتملين',
+    columns: ['جديد', 'تم التواصل', 'تم حجز زيارة', 'تحوّل إلى عميل'],
+    cards: [
+      { col: 0, name: 'Bilal Ahmed', source: 'إعلان Facebook', kind: 'facebook', owner: 'Sara' },
+      { col: 0, name: 'Tariq Hussain', source: 'إعلان Instagram', kind: 'instagram', owner: 'Sara' },
+      { col: 1, name: 'Hira Malik', source: 'WhatsApp', kind: 'whatsapp', owner: 'Usman' },
+      { col: 1, name: 'Sana Iqbal', source: 'إعلان Facebook', kind: 'facebook', owner: 'Usman', lifted: true },
+      { col: 2, name: 'Imran Shah', source: 'WhatsApp', kind: 'whatsapp', owner: 'Sara' },
+      { col: 3, name: 'Ayesha Khan', source: 'إعلان Facebook', kind: 'facebook', owner: 'Usman' },
+    ],
+    note: 'لكل عميل محتمل مسؤول ومصدر وموعد متابعة تالٍ.',
+  },
+  plots: {
+    beforeHeading: 'حالة القطع في جدول وعلى الجدار',
+    chips: ['plots_v3.xlsx', 'wall map photo.jpg'],
+    quote: '"هل القطعة 112 ما زالت متاحة؟" "اسأل Usman."',
+    afterHeading: 'خريطة قطع مباشرة',
+    block: 'البلوك A · 40 قطعة',
+    legend: { sold: 'مباعة', booked: 'محجوزة', open: 'متاحة' },
+    note: 'متاحة ومحجوزة ومباعة، تُحدَّث لحظة حفظ الصفقة.',
+  },
+  investors: {
+    beforeHeading: 'توزيع الأرباح على آلة حاسبة',
+    chips: ['calculator tape.jpg', 'مجموعة الشركاء'],
+    quote: '"من وضع كم؟" "دعني أراجع مفكرتي."',
+    afterHeading: 'المستثمرون وتوزيع الأرباح',
+    profit: 'الربح المراد توزيعه',
+    profitValue: 'Rs 12,00,000',
+    names: ['المستثمر A', 'المستثمر B', 'المستثمر C', 'المستثمر D'],
+    note: 'حصة كل مستثمر ومستحقاته، محدّثة دائمًا.',
+  },
+  reports: {
+    beforeHeading: 'تقارير تُعدّ يدويًا كل شهر',
+    chips: ['month_end_v9.xlsx', 'pivot copy (2).xlsx'],
+    quote: 'يسأل المحاسب، وتضيع عطلة نهاية الأسبوع.',
+    afterHeading: 'تقارير بنقرة واحدة',
+    title: 'التحصيلات حسب الشهر',
+    exports: ['PDF', 'Excel', 'طباعة'],
+    note: 'اطبع أو صدّر عندما يسأل شريك أو مستثمر أو محاسب.',
+  },
+}
+export default whyTabs
