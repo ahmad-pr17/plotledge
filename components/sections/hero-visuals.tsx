@@ -94,7 +94,7 @@ export function HeroLeads({ m, status }: { m: Slides['leads']; status: Status })
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-2">
                   <span className="font-semibold">{it.name}</span>
-                  <Pill tone={it.status === 'New' ? 'paid' : 'pending'} className={it.status === 'New' ? 'hx-ringg' : ''}>{it.status}</Pill>
+                  <Pill tone={i === 1 ? 'pending' : 'paid'} className={i === 1 ? '' : 'hx-ringg'}>{it.status}</Pill>
                 </div>
                 <p className="text-sm text-muted-foreground">{it.message}</p>
                 <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
