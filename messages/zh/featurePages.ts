@@ -13,6 +13,7 @@ const featurePages: Messages['featurePages'] = {
   sectionPoints: '您可以做什么',
   sectionSteps: '如何使用',
   sectionNote: '需要了解',
+  sectionInApp: '应用内画面',
   sectionMore: '{group}中的更多功能',
   sectionAll: '浏览其他功能',
   allFeatures: '全部功能',

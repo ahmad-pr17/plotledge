@@ -378,6 +378,7 @@ const featurePages = {
   sectionPoints: 'What you can do',
   sectionSteps: 'How it works',
   sectionNote: 'Good to know',
+  sectionInApp: 'In the app',
   sectionMore: 'More in {group}',
   sectionAll: 'Explore other features',
   allFeatures: 'All features',

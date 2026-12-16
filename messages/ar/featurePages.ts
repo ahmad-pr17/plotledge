@@ -12,6 +12,7 @@ const featurePages: Messages['featurePages'] = {
   sectionPoints: 'ما الذي يمكنك فعله',
   sectionSteps: 'كيف يعمل',
   sectionNote: 'من المفيد أن تعرف',
+  sectionInApp: 'داخل التطبيق',
   sectionMore: 'المزيد في {group}',
   sectionAll: 'استكشف مزايا أخرى',
   allFeatures: 'كل المزايا',

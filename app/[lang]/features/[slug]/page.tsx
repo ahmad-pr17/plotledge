@@ -7,7 +7,8 @@ import { Container } from '@/components/shared/container'
 import { FeatureVisual } from '@/components/sections/feature-visual'
 import { HeroBackdrop } from '@/components/shared/hero-backdrop'
 import { LocaleLink } from '@/components/shared/locale-link'
-import { FEATURE_GROUPS, FEATURE_LOCALES, FEATURE_SLUGS, FEATURE_TIER, featureGroupOf, isFeatureSlug } from '@/data/feature-pages'
+import Image from 'next/image'
+import { FEATURE_GROUPS, FEATURE_LOCALES, FEATURE_SHOTS, FEATURE_SLUGS, FEATURE_TIER, featureGroupOf, isFeatureSlug } from '@/data/feature-pages'
 import { MEGA_MENU_ICONS } from '@/data/mega-menu'
 import { localePath } from '@/i18n/path'
 import { openGraphLocale, pageAlternates } from '@/i18n/seo'
@@ -123,6 +124,15 @@ export default async function FeaturePage({ params }: Params) {
             ))}
           </ul>
         </section>
+
+        {FEATURE_SHOTS[slug] && (
+          <section aria-labelledby="inapp" className="mt-16">
+            <h2 id="inapp" className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{f.sectionInApp}</h2>
+            <figure className="mx-auto mt-6 max-w-4xl overflow-hidden rounded-2xl border border-border bg-card shadow-[0_24px_60px_-28px_rgb(6_56_42/.35)]">
+              <Image src={`/features/${FEATURE_SHOTS[slug]}.jpg`} alt={group.items[ii].title} width={800} height={500} sizes="(min-width: 896px) 896px, 100vw" className="h-auto w-full" />
+            </figure>
+          </section>
+        )}
 
         <section aria-labelledby="steps" className="mt-16">
           <h2 id="steps" className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{f.sectionSteps}</h2>

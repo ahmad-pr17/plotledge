@@ -42,3 +42,17 @@ export function isFeatureSlug(slug: string): slug is FeatureSlug {
 
 /** Every language has its own feature pages. */
 export const FEATURE_LOCALES: readonly Locale[] = LOCALES
+
+/** Real screenshots of the app, in public/features. Names, companies, projects and contact details in them were replaced with sample ones before the picture was taken. */
+export const FEATURE_SHOTS: Partial<Record<FeatureSlug, string>> = {
+  'projects-blocks-plots': 'inventory',
+  'plan-map': 'inventory',
+  'deals-customers': 'deals-customers',
+  'receipts-slips': 'receipts-slips',
+  'salesperson-wallet': 'salesperson-wallet',
+  'meta-lead-ads': 'leads',
+  'whatsapp-capture': 'leads',
+  'follow-up-reminders': 'leads',
+  'roles-branches': 'roles-branches',
+  'audit-log': 'audit-log',
+}
