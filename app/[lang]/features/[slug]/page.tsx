@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check, Info, MessageCircle } from 'lucide-react'
 import { PageShell } from '@/components/sections/page-shell'
 import { ButtonLink } from '@/components/shared/button-link'
 import { Container } from '@/components/shared/container'
+import { FeatureVisual } from '@/components/sections/feature-visual'
 import { HeroBackdrop } from '@/components/shared/hero-backdrop'
 import { LocaleLink } from '@/components/shared/locale-link'
 import { FEATURE_GROUPS, FEATURE_LOCALES, FEATURE_SLUGS, FEATURE_TIER, featureGroupOf, isFeatureSlug } from '@/data/feature-pages'
@@ -83,16 +84,17 @@ export default async function FeaturePage({ params }: Params) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(webPage) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(howTo) }} />
 
-      <section className="relative overflow-hidden pb-10 pt-28 md:pb-14 md:pt-36">
+      <section className="relative overflow-hidden pb-8 pt-20 md:pb-12 md:pt-24">
         <HeroBackdrop />
-        <Container>
+        <Container className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+          <div>
           <nav aria-label={f.breadcrumbLabel}>
             <LocaleLink href="/features" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary">
               <ArrowLeft aria-hidden className="size-4 rtl:-scale-x-100" />
               {f.allFeatures}
             </LocaleLink>
           </nav>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <span className="grid size-10 place-items-center rounded-xl bg-paid-soft text-paid-ink"><Icon className="size-5" aria-hidden /></span>
             <p className="eyebrow">{group.title}</p>
             {tier && <span className="rounded-full bg-pending-soft px-2.5 py-0.5 text-xs font-bold text-pending-ink">{f.tiers[tier]}</span>}
@@ -101,8 +103,10 @@ export default async function FeaturePage({ params }: Params) {
           <p className="t-lead measure mt-5 text-muted-foreground">{page.summary}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href={DEMO_URL}>{f.cta.demo}</ButtonLink>
-            <ButtonLink href={whatsappLink(common.whatsappMessage)} variant="deep"><MessageCircle aria-hidden="true" /> {f.cta.whatsapp}</ButtonLink>
+            <ButtonLink href={whatsappLink(common.whatsappMessage)} variant="secondary"><MessageCircle aria-hidden="true" /> {f.cta.whatsapp}</ButtonLink>
           </div>
+          </div>
+          <FeatureVisual slug={slug} />
         </Container>
       </section>
 

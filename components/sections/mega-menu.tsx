@@ -1,21 +1,12 @@
 'use client'
 
-import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import type { ComponentProps } from 'react'
 import { ButtonLink } from '@/components/shared/button-link'
 import { LocaleLink } from '@/components/shared/locale-link'
-import { FEATURE_GROUPS, FEATURE_LOCALES } from '@/data/feature-pages'
+import { FEATURE_GROUPS } from '@/data/feature-pages'
 import { MEGA_MENU_ICONS } from '@/data/mega-menu'
-import { useLocale, useMessages } from '@/i18n/client'
+import { useMessages } from '@/i18n/client'
 import { DEMO_URL } from '@/lib/site'
-
-/** Link to a feature page. The pages are English only for now, so other languages go to the English address. */
-function FeatureLink({ slug, ...props }: { slug: string } & Omit<ComponentProps<typeof Link>, 'href'>) {
-  const locale = useLocale()
-  const href = `/features/${slug}`
-  return FEATURE_LOCALES.includes(locale) ? <LocaleLink href={href} {...props} /> : <Link href={href} {...props} />
-}
 
 /** The panel under the header's Features button: every feature of the product, grouped. */
 export function MegaMenuPanel({ onNavigate }: { onNavigate: () => void }) {
@@ -31,13 +22,13 @@ export function MegaMenuPanel({ onNavigate }: { onNavigate: () => void }) {
           {g.items.map((it, ii) => {
             const Icon = MEGA_MENU_ICONS[gi][ii]
             return (
-              <FeatureLink key={it.title} slug={FEATURE_GROUPS[gi].slugs[ii]} onClick={onNavigate} className="group -mx-2 flex items-start gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-muted">
+              <LocaleLink key={it.title} href={`/features/${FEATURE_GROUPS[gi].slugs[ii]}`} onClick={onNavigate} className="group -mx-2 flex items-start gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-muted">
                 <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-paid-soft text-paid-ink"><Icon className="size-[18px]" aria-hidden /></span>
                 <span className="flex flex-col">
                   <span className="text-[15px] font-semibold leading-snug text-foreground">{it.title}</span>
                   <span className="text-[13px] leading-snug text-muted-foreground">{it.desc}</span>
                 </span>
-              </FeatureLink>
+              </LocaleLink>
             )
           })}
         </div>
@@ -67,10 +58,10 @@ export function MegaMenuList({ onNavigate }: { onNavigate: () => void }) {
           <ul className="pb-3">
             {g.items.map((it, ii) => (
               <li key={it.title}>
-                <FeatureLink slug={FEATURE_GROUPS[gi].slugs[ii]} onClick={onNavigate} className="flex min-h-11 flex-col justify-center rounded-lg py-1.5">
+                <LocaleLink href={`/features/${FEATURE_GROUPS[gi].slugs[ii]}`} onClick={onNavigate} className="flex min-h-11 flex-col justify-center rounded-lg py-1.5">
                   <span className="text-[15px] font-medium text-foreground">{it.title}</span>
                   <span className="text-[13px] text-muted-foreground">{it.desc}</span>
-                </FeatureLink>
+                </LocaleLink>
               </li>
             ))}
           </ul>

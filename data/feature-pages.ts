@@ -1,4 +1,4 @@
-import type { Locale } from '@/i18n/config'
+import { LOCALES, type Locale } from '@/i18n/config'
 
 /**
  * One page per item of the header's Features menu, in the same order as messages.megaMenu.groups.
@@ -40,5 +40,5 @@ export function isFeatureSlug(slug: string): slug is FeatureSlug {
   return (FEATURE_SLUGS as string[]).includes(slug)
 }
 
-/** The feature pages are English only for now. Other languages get the English page, with the language's own header and footer. */
-export const FEATURE_LOCALES: readonly Locale[] = ['en']
+/** Every language has its own feature pages. */
+export const FEATURE_LOCALES: readonly Locale[] = LOCALES

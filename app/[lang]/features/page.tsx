@@ -51,7 +51,7 @@ export default async function FeaturesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbs) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(list) }} />
 
-      <section className="relative overflow-hidden pb-10 pt-28 md:pb-14 md:pt-36">
+      <section className="relative overflow-hidden pb-8 pt-20 md:pb-12 md:pt-24">
         <HeroBackdrop />
         <Container>
           <nav aria-label={f.breadcrumbLabel}>
@@ -60,7 +60,7 @@ export default async function FeaturesPage() {
               {f.breadcrumbHome}
             </LocaleLink>
           </nav>
-          <p className="eyebrow mt-8">{f.eyebrow}</p>
+          <p className="eyebrow mt-6">{f.eyebrow}</p>
           <h1 className="t-h2 mt-3 max-w-3xl text-foreground">{f.indexTitle}</h1>
           <p className="t-lead measure mt-5 text-muted-foreground">{f.indexLead}</p>
         </Container>
