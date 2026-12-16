@@ -22,6 +22,8 @@ import meta from './meta'
 import heroSlides from './heroSlides'
 import megaMenu from './megaMenu'
 import whyTabs from './whyTabs'
+// The feature pages are English only for now, so every language shares the English text.
+import featurePages from '../en/featurePages'
 
-const zh = { common, hero, trust, problem, features, how, finalCta, showcase, roles, calculator, testimonials, security, pricing, faq, contact, chat, guides, legal, policies, meta, heroSlides, megaMenu, whyTabs }
+const zh = { common, hero, trust, problem, features, how, finalCta, showcase, roles, calculator, testimonials, security, pricing, faq, contact, chat, guides, legal, policies, meta, heroSlides, megaMenu, whyTabs, featurePages }
 export default zh
