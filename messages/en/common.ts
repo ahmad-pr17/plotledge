@@ -21,7 +21,7 @@ const common = {
   },
   header: {
     login: 'Already a user?',
-    signup: 'Start free trial',
+    signup: 'Start for free',
     demo: 'Book a demo',
     demoFree: 'Book a free demo',
   },

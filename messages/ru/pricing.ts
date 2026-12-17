@@ -25,7 +25,7 @@ const pricing: Messages['pricing'] = {
     enterpriseNote: 'Цена рассчитывается для вашего проекта или группы',
     approx: 'Около {amount} в месяц',
     sendMessage: 'Написать нам',
-    startTrial: 'Начать бесплатно сейчас',
+    startTrial: 'Начать бесплатно',
     bookDemo: 'Заказать демо',
     comparePlans: 'Сравнить тарифы',
     enterpriseWhatsappMessage: 'Здравствуйте, Plot Ledge! Хочу обсудить тариф Enterprise для нашего жилого проекта.',

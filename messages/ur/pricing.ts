@@ -25,7 +25,7 @@ const pricing: Messages['pricing'] = {
     enterpriseNote: 'آپ کی سوسائٹی یا گروپ کے مطابق قیمت',
     approx: 'تقریباً {amount} ماہانہ',
     sendMessage: 'پیغام بھیجیں',
-    startTrial: 'ابھی مفت شروع کریں',
+    startTrial: 'مفت شروع کریں',
     bookDemo: 'ڈیمو بک کریں',
     comparePlans: 'پلانز کا موازنہ کریں',
     enterpriseWhatsappMessage: 'السلام علیکم Plot Ledge، میں اپنی سوسائٹی کے لیے Enterprise پلان کے بارے میں بات کرنا چاہتا ہوں۔',

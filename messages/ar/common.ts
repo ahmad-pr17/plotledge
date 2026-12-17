@@ -20,7 +20,7 @@ const common: Messages['common'] = {
   },
   header: {
     login: 'لديك حساب؟',
-    signup: 'ابدأ تجربتك المجانية',
+    signup: 'ابدأ مجانًا',
     demo: 'احجز عرضًا تجريبيًا',
     demoFree: 'احجز عرضًا تجريبيًا مجانيًا',
   },

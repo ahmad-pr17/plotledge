@@ -25,7 +25,7 @@ const pricing: Messages['pricing'] = {
     enterpriseNote: 'Precio según su fraccionamiento o grupo',
     approx: 'Aproximadamente {amount} al mes',
     sendMessage: 'Enviar un mensaje',
-    startTrial: 'Empieza gratis ahora',
+    startTrial: 'Empieza gratis',
     bookDemo: 'Agendar una demo',
     comparePlans: 'Comparar planes',
     enterpriseWhatsappMessage: 'Hola Plot Ledge, me gustaría hablar sobre el plan Enterprise para nuestro fraccionamiento.',

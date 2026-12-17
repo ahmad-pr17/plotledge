@@ -25,7 +25,7 @@ const pricing: Messages['pricing'] = {
     enterpriseNote: '根据您的住宅项目或集团报价',
     approx: '约 {amount} / 月',
     sendMessage: '发送消息',
-    startTrial: '立即免费开始',
+    startTrial: '免费开始',
     bookDemo: '预约演示',
     comparePlans: '对比套餐',
     enterpriseWhatsappMessage: '您好，Plot Ledge，我想为我们的住宅项目了解 Enterprise 套餐。',

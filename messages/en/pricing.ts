@@ -25,7 +25,7 @@ const pricing = {
     enterpriseNote: 'Priced for your society or group',
     approx: 'About {amount} per month',
     sendMessage: 'Send a message',
-    startTrial: 'Start for free now',
+    startTrial: 'Start for free',
     bookDemo: 'Book a demo',
     comparePlans: 'Compare plans',
     enterpriseWhatsappMessage: 'Hi Plot Ledge, I would like to talk about the Enterprise plan for our society.',

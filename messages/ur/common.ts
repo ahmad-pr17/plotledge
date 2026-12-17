@@ -22,7 +22,7 @@ const common: Messages['common'] = {
   },
   header: {
     login: 'پہلے سے صارف ہیں؟',
-    signup: 'مفت ٹرائل شروع کریں',
+    signup: 'مفت شروع کریں',
     demo: 'ڈیمو بک کریں',
     demoFree: 'مفت ڈیمو بک کریں',
   },

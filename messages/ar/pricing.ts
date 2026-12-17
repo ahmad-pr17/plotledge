@@ -24,7 +24,7 @@ const pricing: Messages['pricing'] = {
     enterpriseNote: 'التسعير حسب مشروعك السكني أو مجموعتك',
     approx: 'حوالي {amount} شهريًا',
     sendMessage: 'أرسل رسالة',
-    startTrial: 'ابدأ مجانًا الآن',
+    startTrial: 'ابدأ مجانًا',
     bookDemo: 'احجز عرضًا تجريبيًا',
     comparePlans: 'قارن بين الباقات',
     enterpriseWhatsappMessage: 'مرحبًا Plot Ledge، أرغب في التحدث عن باقة Enterprise لمشروعنا السكني.',

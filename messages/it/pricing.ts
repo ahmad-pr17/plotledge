@@ -25,7 +25,7 @@ const pricing: Messages['pricing'] = {
     enterpriseNote: 'Prezzo definito per la tua lottizzazione o il tuo gruppo',
     approx: 'Circa {amount} al mese',
     sendMessage: 'Invia un messaggio',
-    startTrial: 'Inizia gratis ora',
+    startTrial: 'Inizia gratis',
     bookDemo: 'Prenota una demo',
     comparePlans: 'Confronta i piani',
     enterpriseWhatsappMessage: 'Buongiorno Plot Ledge, vorrei parlare del piano Enterprise per la nostra lottizzazione.',
