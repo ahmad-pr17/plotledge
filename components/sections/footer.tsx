@@ -6,13 +6,15 @@ import { LocaleLink } from '@/components/shared/locale-link'
 import { Logo } from '@/components/shared/logo'
 import { SocialIcons } from '@/components/shared/social-icons'
 import { fmt } from '@/i18n/text'
-import { getMessages } from '@/i18n/server'
+import { getLocale, getMessages } from '@/i18n/server'
+import { SOLUTIONS } from '@/data/solutions'
 import { CONTACT_EMAIL, CRM_LOGIN_URL, whatsappLink } from '@/lib/site'
 
 const linkCls = 'inline-flex min-h-11 min-w-11 items-center gap-2 text-sm text-emerald-100/80 transition-colors hover:text-white'
 
 export async function Footer() {
   const m = await getMessages()
+  const locale = await getLocale()
   const f = m.common.footer
   const columns: { heading: string; links: { label: string; href: string }[] }[] = [
     {
@@ -23,6 +25,8 @@ export async function Footer() {
         { label: f.product.faq, href: '/#faq' },
       ],
     },
+    // The solution pages are written in English only, so only the English site links to them.
+    ...(locale === 'en' ? [{ heading: 'Solutions', links: SOLUTIONS.map((s) => ({ label: s.title, href: `/solutions/${s.slug}` })) }] : []),
     {
       heading: f.company.heading,
       links: [
@@ -64,7 +68,7 @@ export async function Footer() {
             </ul>
             <SocialIcons />
           </div>
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+          <div className={columns.length > 4 ? 'grid grid-cols-2 gap-8 sm:grid-cols-3 xl:grid-cols-5' : 'grid grid-cols-2 gap-8 sm:grid-cols-4'}>
             {columns.map((c) => (
               <nav key={c.heading} aria-label={c.heading}>
                 <p className="font-display text-sm font-semibold text-white">{c.heading}</p>

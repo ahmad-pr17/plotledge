@@ -28,9 +28,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!isFeatureSlug(slug)) return {}
   const locale = await getLocale()
   if (!FEATURE_LOCALES.includes(locale)) return {}
-  const { featurePages: f } = await getMessages()
+  const { featurePages: f, megaMenu } = await getMessages()
   const page = f.pages[slug]
-  const title = page.headline.replace(/\.$/, '')
+  const gi = featureGroupOf(slug)
+  // The menu name is short and says what the feature is, so it fits a search result better than the headline.
+  const title = megaMenu.groups[gi].items[(FEATURE_GROUPS[gi].slugs as readonly string[]).indexOf(slug)].title
   const path = `/features/${slug}`
   return {
     title,

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { FEATURE_LOCALES, FEATURE_SLUGS } from '@/data/feature-pages'
 import { guideLocales, guides } from '@/data/guides'
+import { SOLUTIONS } from '@/data/solutions'
 import { DEFAULT_LOCALE, LOCALE_META, LOCALES } from '@/i18n/config'
 import { localePath } from '@/i18n/path'
 import { SITE_URL } from '@/lib/site'
@@ -14,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/', changeFrequency: 'monthly', priority: 1, lastModified: latest },
     { path: '/features', changeFrequency: 'monthly', priority: 0.8, locales: FEATURE_LOCALES },
     ...FEATURE_SLUGS.map((s) => ({ path: `/features/${s}`, changeFrequency: 'monthly' as const, priority: 0.7, locales: FEATURE_LOCALES })),
+    ...SOLUTIONS.map((s) => ({ path: `/solutions/${s.slug}`, changeFrequency: 'monthly' as const, priority: 0.8, locales: ['en'] as const })),
     { path: '/contact', changeFrequency: 'yearly', priority: 0.7 },
     { path: '/guides', changeFrequency: 'monthly', priority: 0.7, lastModified: latest },
     ...guides.map((g) => ({ path: `/guides/${g.slug}`, changeFrequency: 'yearly' as const, priority: 0.6, lastModified: g.date, locales: guideLocales(g) })),
