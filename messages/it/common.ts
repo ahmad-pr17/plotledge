@@ -21,7 +21,7 @@ const common: Messages['common'] = {
   },
   header: {
     login: 'Accedi',
-    signup: 'Prova gratis',
+    signup: 'Inizia la prova gratuita',
     demo: 'Prenota una demo',
     demoFree: 'Prenota una demo gratuita',
   },
