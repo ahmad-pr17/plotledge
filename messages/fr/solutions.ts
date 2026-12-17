@@ -17,7 +17,7 @@ const solutions: Messages['solutions'] = {
   pages: {
     'plot-management-software': {
       title: 'Logiciel de gestion de parcelles au Pakistan',
-      description: 'Logiciel de gestion de parcelles pour les agents pakistanais : projets, parcelles, ventes, échéances et reçus. Essai gratuit de 15 jours. Dès Rs 10,000 par mois.',
+      description: 'Logiciel de gestion de parcelles pour agents pakistanais : projets, parcelles, ventes, échéances, reçus. Essai gratuit 15 jours, dès Rs 10,000 par mois.',
       h1: 'Logiciel de gestion de parcelles pour les agents immobiliers au Pakistan',
       lead: 'Plot Ledge réunit en un seul endroit chaque projet, parcelle, acheteur et paiement, pour que vous n’ayez plus à reconstituer la vérité à partir de feuilles Excel, de carnets et de discussions WhatsApp.',
       sections: [
@@ -34,7 +34,7 @@ const solutions: Messages['solutions'] = {
     },
     'housing-society-management-software': {
       title: 'Logiciel de gestion de lotissements',
-      description: 'Gérez projets, blocs, parcelles, attributions, échéances et investisseurs dans un seul système conçu pour les promoteurs pakistanais. Essai gratuit de 15 jours.',
+      description: 'Gérez projets, blocs, parcelles, attributions, échéances et investisseurs dans un seul système pour les promoteurs pakistanais. Essai gratuit de 15 jours.',
       h1: 'Logiciel de gestion de lotissements pour les promoteurs',
       lead: 'Pilotez un projet de lotissement de la première parcelle saisie à la dernière échéance : inventaire, lettres d’attribution, encaissements et parts des investisseurs, avec la trace de qui a fait quoi.',
       sections: [
@@ -52,7 +52,7 @@ const solutions: Messages['solutions'] = {
     },
     'installment-management-software': {
       title: 'Logiciel de gestion des échéances',
-      description: 'Encaissez les échéances de parcelles sans trou : les paiements remplissent l’échéancier dans l’ordre, les reçus sont numérotés, relances WhatsApp. Essai gratuit 15 jours.',
+      description: 'Encaissez les échéances de parcelles sans trou : paiements imputés dans l’ordre, reçus numérotés, relances WhatsApp. Essai gratuit de 15 jours.',
       h1: 'Logiciel de gestion des échéances pour les ventes immobilières',
       lead: 'Les ventes de parcelles reposent sur les échéances. Plot Ledge garde l’échéancier juste, enregistre chaque paiement en face, et vous montre qui est en retard.',
       sections: [
@@ -69,7 +69,7 @@ const solutions: Messages['solutions'] = {
     },
     'real-estate-crm-pakistan': {
       title: 'CRM immobilier pour le Pakistan',
-      description: 'Un CRM immobilier pour les agences pakistanaises : prospects Facebook et Instagram, demandes WhatsApp, rappels de suivi et conversion en vente. Offre Gold, essai 15 jours.',
+      description: 'Un CRM immobilier pour agences pakistanaises : prospects Facebook et Instagram, demandes WhatsApp, rappels de suivi et ventes. Offre Gold, essai 15 jours.',
       h1: 'Un CRM immobilier pour les agences pakistanaises',
       lead: 'Captez chaque demande, relancez à temps et transformez un prospect en client et en vente, dans le même système que celui qui contient vos parcelles et vos paiements.',
       sections: [
@@ -86,7 +86,7 @@ const solutions: Messages['solutions'] = {
     },
     'property-dealer-accounting-software': {
       title: 'Comptabilité pour agents immobiliers',
-      description: 'Registres clients, comptes entre revendeurs, soldes investisseurs, commissions et rapports pour les activités de parcelles. Export Excel ou PDF en un clic. Essai 15 jours.',
+      description: 'Registres clients, comptes entre revendeurs, soldes investisseurs, commissions et rapports pour les parcelles. Export Excel ou PDF. Essai 15 jours.',
       h1: 'Logiciel de comptabilité pour agents immobiliers et promoteurs',
       lead: 'Sachez ce que doit chaque acheteur, ce qui est dû à chaque revendeur et investisseur, et ce que votre activité a gagné, sans tout reconstituer à partir de carnets en fin de mois.',
       sections: [
@@ -103,7 +103,7 @@ const solutions: Messages['solutions'] = {
     },
     'plot-file-transfer-and-allotment-software': {
       title: 'Transfert de dossier et attribution de parcelle',
-      description: 'Gérez transferts de dossiers, annulations, remboursements et lettres d’attribution avec des documents numérotés et un historique complet. Pour les agents pakistanais.',
+      description: 'Gérez transferts de dossiers, annulations, remboursements et lettres d’attribution avec documents numérotés et historique complet. Pour agents pakistanais.',
       h1: 'Transferts de dossiers, annulations et lettres d’attribution, avec une trace',
       lead: 'Les ventes évoluent après la signature. Plot Ledge gère correctement transferts, annulations et remboursements, numérote chaque document et conserve l’historique.',
       sections: [

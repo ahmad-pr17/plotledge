@@ -16,7 +16,7 @@ const solutions: Messages['solutions'] = {
   pages: {
     'plot-management-software': {
       title: 'Software de gestión de lotes para Pakistán',
-      description: 'Software para corredores de lotes en Pakistán: proyectos, lotes, ventas, cuotas y recibos en un solo sistema. Prueba gratis de 15 días. Desde Rs 10,000 al mes.',
+      description: 'Software para corredores de lotes en Pakistán: proyectos, lotes, ventas, cuotas y recibos en un sistema. Prueba gratis 15 días, desde Rs 10,000 al mes.',
       h1: 'Software de gestión de lotes para corredores inmobiliarios en Pakistán',
       lead: 'Plot Ledge reúne cada proyecto, lote, comprador y pago en un solo lugar, para que dejes de armar la verdad con hojas de Excel, libretas y chats de WhatsApp.',
       sections: [
@@ -33,7 +33,7 @@ const solutions: Messages['solutions'] = {
     },
     'housing-society-management-software': {
       title: 'Software para administrar fraccionamientos',
-      description: 'Administra proyectos, manzanas, lotes, cartas de asignación, cuotas e inversionistas en un solo sistema hecho para desarrolladores de Pakistán. Prueba gratis de 15 días.',
+      description: 'Administra proyectos, manzanas, lotes, cartas de asignación, cuotas e inversionistas en un sistema para desarrolladores de Pakistán. Prueba gratis 15 días.',
       h1: 'Software para administrar fraccionamientos y desarrolladores',
       lead: 'Lleva un proyecto de vivienda desde el primer lote capturado hasta la última cuota: inventario, cartas de asignación, cobranza y participación de inversionistas, con registro de quién hizo qué.',
       sections: [
@@ -51,7 +51,7 @@ const solutions: Messages['solutions'] = {
     },
     'installment-management-software': {
       title: 'Software para administrar cuotas',
-      description: 'Cobra las cuotas de tus lotes sin huecos: los pagos cubren el plan en orden, los recibos van numerados y los recordatorios de atraso salen por WhatsApp. Pruébalo gratis 15 días.',
+      description: 'Cobra las cuotas de tus lotes sin huecos: pagos en orden, recibos numerados y recordatorios de atraso por WhatsApp. Pruébalo gratis 15 días.',
       h1: 'Software de cuotas para ventas de inmuebles',
       lead: 'Las ventas de lotes viven de las cuotas. Plot Ledge mantiene correcto el calendario, registra cada pago contra él y te muestra quién va atrasado.',
       sections: [
@@ -68,7 +68,7 @@ const solutions: Messages['solutions'] = {
     },
     'real-estate-crm-pakistan': {
       title: 'CRM inmobiliario para Pakistán',
-      description: 'Un CRM inmobiliario para agencias de Pakistán: prospectos de Facebook e Instagram, consultas de WhatsApp, recordatorios de seguimiento y paso a venta. Plan Gold, prueba de 15 días.',
+      description: 'Un CRM inmobiliario para agencias de Pakistán: prospectos de Facebook e Instagram, consultas de WhatsApp, seguimiento y ventas. Plan Gold, 15 días gratis.',
       h1: 'Un CRM inmobiliario para agencias de bienes raíces de Pakistán',
       lead: 'Atiende cada consulta, da seguimiento a tiempo y convierte un prospecto en cliente y en venta dentro del mismo sistema que guarda tus lotes y pagos.',
       sections: [
@@ -85,7 +85,7 @@ const solutions: Messages['solutions'] = {
     },
     'property-dealer-accounting-software': {
       title: 'Contabilidad para corredores inmobiliarios',
-      description: 'Libros de clientes, cuentas entre corredores, saldos de inversionistas, comisiones y reportes para negocios de lotes. Exporta a Excel o PDF con un clic. Prueba gratis de 15 días.',
+      description: 'Libros de clientes, cuentas entre corredores, saldos de inversionistas, comisiones y reportes para lotes. Exporta a Excel o PDF. Prueba gratis 15 días.',
       h1: 'Software de contabilidad para corredores y desarrolladores inmobiliarios',
       lead: 'Sabe cuánto debe cada comprador, cuánto se le debe a cada corredor e inversionista y cuánto ganó tu negocio, sin reconstruirlo con libretas a fin de mes.',
       sections: [
@@ -102,7 +102,7 @@ const solutions: Messages['solutions'] = {
     },
     'plot-file-transfer-and-allotment-software': {
       title: 'Cesión de lotes y cartas de asignación',
-      description: 'Gestiona cesiones de lotes, cancelaciones, reembolsos y cartas de asignación con documentos numerados y un historial completo. Hecho para corredores de Pakistán.',
+      description: 'Gestiona cesiones de lotes, cancelaciones, reembolsos y cartas de asignación con documentos numerados e historial completo. Para corredores de Pakistán.',
       h1: 'Cesiones, cancelaciones y cartas de asignación de lotes, con registro',
       lead: 'Las ventas cambian después de firmarse. Plot Ledge maneja como se debe las cesiones, cancelaciones y reembolsos, numera cada documento y conserva el historial.',
       sections: [

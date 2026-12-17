@@ -17,7 +17,7 @@ const solutions: Messages['solutions'] = {
   pages: {
     'plot-management-software': {
       title: 'Software per la gestione dei lotti in Pakistan',
-      description: 'Software per i mediatori di lotti in Pakistan: progetti, lotti, trattative, rate e ricevute in un unico sistema. Prova gratuita di 15 giorni. Da Rs 10,000 al mese.',
+      description: 'Software per mediatori di lotti in Pakistan: progetti, lotti, trattative, rate e ricevute in un unico sistema. Prova di 15 giorni, da Rs 10,000 al mese.',
       h1: 'Software per la gestione dei lotti per i mediatori immobiliari in Pakistan',
       lead: 'Plot Ledge tiene in un unico posto ogni progetto, lotto, acquirente e pagamento, così smetti di ricostruire la verità tra fogli Excel, quaderni e chat WhatsApp.',
       sections: [
@@ -34,7 +34,7 @@ const solutions: Messages['solutions'] = {
     },
     'housing-society-management-software': {
       title: 'Software per la gestione di lottizzazioni',
-      description: 'Gestisci progetti, blocchi, lotti, assegnazioni, rate e investitori in un unico sistema pensato per gli sviluppatori pakistani. Prova gratuita di 15 giorni.',
+      description: 'Gestisci progetti, blocchi, lotti, assegnazioni, rate e investitori in un unico sistema per gli sviluppatori pakistani. Prova gratuita di 15 giorni.',
       h1: 'Software per la gestione di lottizzazioni residenziali per sviluppatori',
       lead: 'Gestisci un progetto residenziale dal primo lotto inserito all’ultima rata: inventario, lettere di assegnazione, incassi e quote degli investitori, con traccia di chi ha fatto cosa.',
       sections: [
@@ -52,7 +52,7 @@ const solutions: Messages['solutions'] = {
     },
     'installment-management-software': {
       title: 'Software per la gestione delle rate',
-      description: 'Incassa le rate dei lotti senza buchi: i pagamenti riempiono il piano in ordine, le ricevute sono numerate e i solleciti partono su WhatsApp. Prova gratuita di 15 giorni.',
+      description: 'Incassa le rate dei lotti senza buchi: pagamenti in ordine, ricevute numerate, solleciti su WhatsApp. Prova gratuita di 15 giorni.',
       h1: 'Software per la gestione delle rate nelle vendite immobiliari',
       lead: 'Le vendite di lotti vivono di rate. Plot Ledge tiene corretto il piano, registra ogni pagamento al suo interno e ti mostra chi è in ritardo.',
       sections: [
@@ -69,7 +69,7 @@ const solutions: Messages['solutions'] = {
     },
     'real-estate-crm-pakistan': {
       title: 'CRM immobiliare per il Pakistan',
-      description: 'Un CRM per le agenzie immobiliari pakistane: lead da Facebook e Instagram, richieste su WhatsApp, promemoria di follow-up e conversione in trattativa. Piano Gold, prova di 15 giorni.',
+      description: 'Un CRM per agenzie immobiliari pakistane: lead da Facebook e Instagram, richieste WhatsApp, follow-up e trattative. Piano Gold, prova di 15 giorni.',
       h1: 'Un CRM immobiliare per le agenzie pakistane',
       lead: 'Raccogli ogni richiesta, fai follow-up in tempo e trasforma un lead in cliente e trattativa nello stesso sistema che contiene i tuoi lotti e i pagamenti.',
       sections: [
@@ -86,7 +86,7 @@ const solutions: Messages['solutions'] = {
     },
     'property-dealer-accounting-software': {
       title: 'Software di contabilità per mediatori immobiliari',
-      description: 'Libri mastri dei clienti, saldi tra mediatori e investitori, commissioni e report per le attività di lotti. Esporta in Excel o PDF con un clic. Prova gratuita di 15 giorni.',
+      description: 'Libri mastri clienti, saldi tra mediatori e investitori, commissioni e report per i lotti. Esporta in Excel o PDF con un clic. Prova gratuita di 15 giorni.',
       h1: 'Software di contabilità per mediatori e sviluppatori immobiliari',
       lead: 'Sai quanto deve ogni acquirente, quanto spetta a ogni mediatore e investitore e quanto ha guadagnato la tua attività, senza ricostruirlo dai quaderni a fine mese.',
       sections: [
@@ -103,7 +103,7 @@ const solutions: Messages['solutions'] = {
     },
     'plot-file-transfer-and-allotment-software': {
       title: 'Software per trasferimenti e assegnazioni di lotti',
-      description: 'Gestisci trasferimenti di pratiche, annullamenti, rimborsi e lettere di assegnazione con documenti numerati e uno storico completo. Per i mediatori pakistani.',
+      description: 'Gestisci trasferimenti di pratiche, annullamenti, rimborsi e lettere di assegnazione con documenti numerati e storico completo. Per mediatori pakistani.',
       h1: 'Trasferimenti, annullamenti e lettere di assegnazione dei lotti, con tanto di storico',
       lead: 'Le trattative cambiano dopo la firma. Plot Ledge gestisce come si deve trasferimenti, annullamenti e rimborsi, numera ogni documento e conserva lo storico.',
       sections: [

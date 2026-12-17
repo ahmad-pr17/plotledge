@@ -17,7 +17,7 @@ const solutions = {
   pages: {
     'plot-management-software': {
       title: 'Plot Management Software for Pakistan',
-      description: 'Plot management software for Pakistani dealers: projects, plots, deals, installments and receipts in one system. 15-day free trial. Plans from Rs 10,000 a month.',
+      description: 'Plot management software for Pakistani dealers: projects, plots, deals, installments and receipts in one system. 15-day free trial, from Rs 10,000 a month.',
       h1: 'Plot management software for property dealers in Pakistan',
       lead: 'Plot Ledge keeps every project, plot, buyer and payment in one place, so you stop piecing the truth together from Excel sheets, notebooks and WhatsApp chats.',
       sections: [
@@ -52,7 +52,7 @@ const solutions = {
     },
     'installment-management-software': {
       title: 'Installment Management Software',
-      description: 'Collect plot installments without gaps: payments fill the plan in order, receipts are numbered, and overdue reminders go out on WhatsApp. Try it free for 15 days.',
+      description: 'Collect plot installments without gaps: payments fill the plan in order, receipts are numbered, overdue reminders go out on WhatsApp. Free for 15 days.',
       h1: 'Installment management software for property sales',
       lead: 'Plot sales live on installments. Plot Ledge keeps the schedule correct, records each payment against it, and shows you who is late.',
       sections: [
@@ -69,7 +69,7 @@ const solutions = {
     },
     'real-estate-crm-pakistan': {
       title: 'Real Estate CRM for Pakistan',
-      description: 'A real estate CRM for Pakistani agencies: Facebook and Instagram leads, WhatsApp enquiries, follow-up reminders and conversion to a deal. Gold plan, 15-day trial.',
+      description: 'A real estate CRM for Pakistani agencies: Facebook and Instagram leads, WhatsApp enquiries, follow-up reminders and deals. Gold plan, 15-day trial.',
       h1: 'A real estate CRM for Pakistani property agencies',
       lead: 'Catch every enquiry, follow up on time, and turn a lead into a customer and a deal in the same system that holds your plots and payments.',
       sections: [
