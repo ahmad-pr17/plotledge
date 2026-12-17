@@ -3,9 +3,7 @@ import { ButtonLink } from '@/components/shared/button-link'
 import { Section } from '@/components/shared/container'
 import { LocaleLink } from '@/components/shared/locale-link'
 import { Reveal } from '@/components/shared/reveal'
-import { TRIAL } from '@/data/pricing'
 import { getMessages } from '@/i18n/server'
-import { fmt } from '@/i18n/text'
 import { CRM_SIGNUP_URL } from '@/lib/site'
 
 /**
@@ -37,11 +35,10 @@ export async function TryForFree() {
       <Reveal className="relative mx-auto max-w-3xl text-center">
         <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-amber-300/10 px-4 py-1.5 text-sm font-semibold text-amber-200"><span aria-hidden className="size-2 rounded-full bg-amber-300" />{c.startHere}</p>
         <h2 id="try-title" className="t-hero mt-5 text-white drop-shadow-[0_2px_24px_rgb(0_0_0/.25)]">{m.tryFree}</h2>
-        <p className="mt-5 text-lg text-emerald-50 sm:text-xl">{fmt(m.plans.trial.highlights[0], { days: TRIAL.days })}</p>
         <ButtonLink
           href={CRM_SIGNUP_URL}
           size="lg"
-          className="relative z-10 mx-auto mt-10 min-h-16 w-full max-w-md gap-3 whitespace-normal px-6 text-lg shadow-[0_0_0_8px_rgb(251_191_36/.18),0_18px_40px_-12px_rgb(217_119_6/.9)] transition-transform hover:scale-[1.03] sm:text-xl [&_svg]:size-6"
+          className="relative z-10 mx-auto mt-8 min-h-16 w-full max-w-md gap-3 whitespace-normal px-6 text-lg shadow-[0_0_0_8px_rgb(251_191_36/.18),0_18px_40px_-12px_rgb(217_119_6/.9)] transition-transform hover:scale-[1.03] sm:text-xl [&_svg]:size-6"
         >
           {c.startTrial} <ArrowRight aria-hidden className="rtl:-scale-x-100" />
         </ButtonLink>
