@@ -57,7 +57,7 @@ function InlineSwitcher({ className, tone }: { className?: string; tone: 'light'
                 onClick={onClick(l)}
                 lang={LOCALE_META[l].htmlLang}
                 hrefLang={LOCALE_META[l].htmlLang}
-                aria-label={LOCALE_META[l].label}
+                aria-label={`${l.toUpperCase()}: ${LOCALE_META[l].label}`}
                 title={LOCALE_META[l].label}
                 aria-current={current ? 'true' : undefined}
                 className={cn(

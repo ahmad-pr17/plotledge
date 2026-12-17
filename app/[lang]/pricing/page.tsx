@@ -74,6 +74,7 @@ export default async function PricingPage() {
       </section>
 
       <Container className="pb-20 md:pb-28">
+        <h2 className="sr-only">{p.eyebrow}</h2>
         <PricingExplorer rates={rates} compareTitle={p.compareTitle} compareLead={p.compareLead} />
 
         <section aria-labelledby="faq" className="mx-auto mt-20 max-w-3xl">

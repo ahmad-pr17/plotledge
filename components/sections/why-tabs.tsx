@@ -81,7 +81,7 @@ function LedgerPanel() {
         <Before heading={m.messy.heading} chips={['IMG-4471.jpg', 'Screenshot (3).png', 'slip final2.jpg']} quote={m.messy.quote}>
           <div className="mt-5 overflow-hidden rounded-xl border border-border bg-background">
             <div className="flex items-center gap-2 border-b border-border bg-muted px-3 py-2 text-xs text-muted-foreground" dir="ltr"><Sheet className="size-3.5" aria-hidden /> payments_FINAL_v7(1).xlsx</div>
-            <table className="w-full text-start text-xs">
+            <table role="presentation" className="w-full text-start text-xs">
               <tbody>
                 {m.messy.rows.map((r, i) => (
                   <tr key={i} className="border-b border-border last:border-0">
