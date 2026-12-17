@@ -22,7 +22,7 @@ const common: Messages['common'] = {
   },
   header: {
     login: '登录',
-    signup: '免费注册',
+    signup: '免费试用',
     demo: '预约演示',
     demoFree: '预约免费演示',
   },
