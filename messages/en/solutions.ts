@@ -10,7 +10,7 @@ const solutions = {
   breadcrumbFeatures: 'Features',
   demo: 'Book a free demo',
   whatsapp: 'Chat on WhatsApp',
-  trialNote: '15-day free trial. Plans from Rs 10,000 a month.',
+  trialNote: '15-day free trial. Plans from Rs 8,999 a month.',
   faqHeading: 'Questions people ask',
   relatedHeading: 'Related',
   allFeatures: 'All features',
@@ -18,7 +18,7 @@ const solutions = {
   pages: {
     'plot-management-software': {
       title: 'Plot Management Software for Pakistan',
-      description: 'Plot management software for Pakistani dealers: projects, plots, deals, installments and receipts in one system. 15-day free trial, from Rs 10,000 a month.',
+      description: 'Plot management software for Pakistani dealers: projects, plots, deals, installments and receipts in one system. 15-day free trial, from Rs 8,999 a month.',
       h1: 'Plot management software for property dealers in Pakistan',
       lead: 'Plot Ledge keeps every project, plot, buyer and payment in one place, so you stop piecing the truth together from Excel sheets, notebooks and WhatsApp chats.',
       sections: [
@@ -28,7 +28,7 @@ const solutions = {
       ],
       faqs: [
         { q: 'What is plot management software?', a: 'It is a system that records your inventory (projects, blocks and plots), your sales and your collections in one place. Plot Ledge adds installment plans, receipts, a client ledger and reports built for how plot businesses work in Pakistan.' },
-        { q: 'How much does Plot Ledge cost?', a: 'Plans start at Rs 10,000 per month for Silver. Gold is Rs 40,000 per month, and Enterprise is a custom quote. Every plan starts with a 15-day free trial.' },
+        { q: 'How much does Plot Ledge cost?', a: 'Plans start at Rs 8,999 per month for Silver. Gold is Rs 39,999 per month, and Enterprise is a custom quote. Every plan starts with a 15-day free trial.' },
         { q: 'Can I move my existing Excel data in?', a: 'Yes. Customers and plots can be imported from Excel or CSV with a preview before anything is saved. Payments are entered in the system so they post to the ledger correctly. Bulk import is on the Gold plan and above.' },
         { q: 'Does it work on a phone?', a: 'Yes. Plot Ledge installs on a phone from a link, like an app, with no app store.' },
       ],

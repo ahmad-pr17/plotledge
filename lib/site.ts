@@ -54,7 +54,7 @@ export function whatsappLink(message: string) {
 
 export const NAV_LINKS = [
   { key: 'features', href: '/#problem' },
-  { key: 'pricing', href: '/#pricing' },
+  { key: 'pricing', href: '/pricing' },
   { key: 'faq', href: '/#faq' },
 ] as const
 

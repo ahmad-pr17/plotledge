@@ -25,6 +25,7 @@ import megaMenu from './megaMenu'
 import whyTabs from './whyTabs'
 import featurePages from './featurePages'
 import solutions from './solutions'
+import pricingPage from './pricingPage'
 
-const ar: Messages = { common, hero, trust, problem, features, how, finalCta, showcase, roles, calculator, testimonials, security, pricing, faq, contact, chat, guides, legal, policies, meta, heroSlides, megaMenu, whyTabs, featurePages, solutions }
+const ar: Messages = { common, hero, trust, problem, features, how, finalCta, showcase, roles, calculator, testimonials, security, pricing, faq, contact, chat, guides, legal, policies, meta, heroSlides, megaMenu, whyTabs, featurePages, solutions, pricingPage }
 export default ar

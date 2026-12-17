@@ -10,7 +10,7 @@ const solutions: Messages['solutions'] = {
   breadcrumbFeatures: '功能',
   demo: '预约免费演示',
   whatsapp: '通过 WhatsApp 联系',
-  trialNote: '15 天免费试用。套餐每月 Rs 10,000 起。',
+  trialNote: '15 天免费试用。套餐每月 Rs 8,999 起。',
   faqHeading: '常见问题',
   relatedHeading: '相关内容',
   allFeatures: '全部功能',
@@ -18,7 +18,7 @@ const solutions: Messages['solutions'] = {
   pages: {
     'plot-management-software': {
       title: '巴基斯坦地块管理软件',
-      description: '为巴基斯坦地产经销商打造的地块管理软件：项目、地块、交易、分期和收据集于一个系统。15 天免费试用，套餐每月 Rs 10,000 起。',
+      description: '为巴基斯坦地产经销商打造的地块管理软件：项目、地块、交易、分期和收据集于一个系统。15 天免费试用，套餐每月 Rs 8,999 起。',
       h1: '为巴基斯坦地产经销商打造的地块管理软件',
       lead: 'Plot Ledge 把每个项目、地块、买家和付款放在一处，让您不必再从 Excel 表格、笔记本和 WhatsApp 聊天记录里拼凑真相。',
       sections: [
@@ -28,7 +28,7 @@ const solutions: Messages['solutions'] = {
       ],
       faqs: [
         { q: '什么是地块管理软件？', a: '它把您的库存（项目、分区和地块）、销售和收款记录在同一个地方。Plot Ledge 还提供分期付款计划、收据、客户账本和报表，专为巴基斯坦地块生意的运作方式而设计。' },
-        { q: 'Plot Ledge 的价格是多少？', a: 'Silver 版每月 Rs 10,000 起，Gold 版每月 Rs 40,000，Enterprise 版按需报价。所有套餐都先提供 15 天免费试用。' },
+        { q: 'Plot Ledge 的价格是多少？', a: 'Silver 版每月 Rs 8,999 起，Gold 版每月 Rs 39,999，Enterprise 版按需报价。所有套餐都先提供 15 天免费试用。' },
         { q: '可以导入现有的 Excel 数据吗？', a: '可以。客户和地块可以从 Excel 或 CSV 导入，保存前先预览。付款需要在系统中录入，才能正确记入账本。批量导入适用于 Gold 版及以上。' },
         { q: '手机上能用吗？', a: '可以。Plot Ledge 通过一个链接就能像应用一样安装到手机上，无需应用商店。' },
       ],

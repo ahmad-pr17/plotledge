@@ -3,11 +3,14 @@ import type { Messages } from '@/i18n/messages'
 const pricing: Messages['pricing'] = {
   eyebrow: 'Prezzi',
   title: 'Inizia con una prova gratuita. Scegli un piano.',
-  description: 'Provalo gratis per {days} giorni, poi piani da {price} al mese. Con il pagamento annuale risparmi il {pct}%.',
+  description: 'Provalo gratis per {days} giorni, poi piani da {price} al mese. Con il pagamento annuale risparmi fino al {pct}%.',
   tabs: { label: 'Tipo di piano', plans: 'Piani' },
-  billing: { label: 'Periodo di fatturazione', monthly: 'Mensile', yearly: 'Annuale', save: 'Risparmia il {pct}%' },
+  billing: { label: 'Periodo di fatturazione', monthly: 'Mensile', yearly: 'Annuale', save: 'Risparmia fino al {pct}%' },
   currencyNote: { converted: 'Gli importi in altre valute sono approssimativi. La fatturazione è in rupie.', pkr: 'Prezzi in PKR' },
   compare: 'Confronta tutte le funzionalità',
+  fullPricing: 'Vedi prezzi completi e FAQ',
+  trustLine: 'Nessun pagamento · Disdici quando vuoi',
+  tryFree: 'Prova gratis',
   card: {
     bestOffer: 'Offerta migliore',
     startHere: 'Inizia da qui',
@@ -22,16 +25,16 @@ const pricing: Messages['pricing'] = {
     enterpriseNote: 'Prezzo definito per la tua lottizzazione o il tuo gruppo',
     approx: 'Circa {amount} al mese',
     sendMessage: 'Invia un messaggio',
-    startTrial: 'Inizia la prova gratuita',
+    startTrial: 'Inizia gratis ora',
     bookDemo: 'Prenota una demo',
     comparePlans: 'Confronta i piani',
     enterpriseWhatsappMessage: 'Buongiorno Plot Ledge, vorrei parlare del piano Enterprise per la nostra lottizzazione.',
   },
   plans: {
-    trial: { highlights: ['{days} giorni, nessun pagamento richiesto', 'Trattative, rate e ricevute', 'Ricevute con ID univoco'] },
-    silver: { highlights: ['1 filiale, 5 progetti', 'Fino a 1,000 lotti e 250 trattative attive', '3 collaboratori e 10 venditori', 'Trattative, rate, contatti e ricevute'] },
-    gold: { highlights: ['Tutto ciò che include Silver', '3 filiali, 25 progetti', 'Fino a 10,000 lotti e 2,500 trattative attive', '8 collaboratori e 40 venditori', 'Investitori, partite tra agenti e registro dei moduli', 'Importazione da Excel, backup e assistenza prioritaria'] },
-    enterprise: { highlights: ['Tutto ciò che include Gold', 'Filiali, progetti, lotti e trattative illimitati', 'Collaboratori e venditori illimitati', 'Prestiti, contabilità generale e report multi-filiale', 'Aiuto per la migrazione dei dati e assistenza dedicata'] },
+    trial: { audience: 'Scopri se fa per te, senza pagare', highlights: ['{days} giorni, nessun pagamento richiesto', 'Trattative, rate e ricevute', 'Ricevute con ID univoco'] },
+    silver: { audience: 'Per un solo ufficio o un piccolo team di mediatori', highlights: ['1 filiale, 5 progetti', 'Fino a 1,000 lotti e 250 trattative attive', '3 collaboratori e 10 venditori', 'Trattative, rate, contatti e ricevute'] },
+    gold: { audience: 'Per team in crescita con investitori e filiali', highlights: ['Tutto ciò che include Silver', '3 filiali, 25 progetti', 'Fino a 10,000 lotti e 2,500 trattative attive', '8 collaboratori e 40 venditori', 'Investitori, partite tra agenti e registro dei moduli', 'Importazione da Excel, backup e assistenza prioritaria'] },
+    enterprise: { audience: 'Per lottizzazioni e sviluppatori con grandi team', highlights: ['Tutto ciò che include Gold', 'Filiali, progetti, lotti e trattative illimitati', 'Collaboratori e venditori illimitati', 'Prestiti, contabilità generale e report multi-filiale', 'Aiuto per la migrazione dei dati e assistenza dedicata'] },
   },
   table: {
     caption: 'Confronto delle funzionalità dei piani Silver, Gold ed Enterprise',
@@ -40,6 +43,8 @@ const pricing: Messages['pricing'] = {
     notIncluded: 'Non incluso',
     unlimited: 'Illimitato',
     support: { standard: 'Standard', priority: 'Prioritaria', dedicated: 'Dedicata, con SLA' },
+    /** Section headings inside the comparison table. */
+    groups: { limits: 'Limiti del piano', core: 'In ogni piano', gold: 'Gold e superiori', enterprise: 'Solo Enterprise' },
     rows: {
       branches: 'Filiali',
       projects: 'Progetti',

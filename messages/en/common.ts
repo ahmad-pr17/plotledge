@@ -20,7 +20,7 @@ const common = {
     closeMenu: 'Close menu',
   },
   header: {
-    login: 'Log in',
+    login: 'Already a user?',
     signup: 'Start free trial',
     demo: 'Book a demo',
     demoFree: 'Book a free demo',

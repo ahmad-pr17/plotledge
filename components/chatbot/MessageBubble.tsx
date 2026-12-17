@@ -45,7 +45,7 @@ function Actions({ keys, whatsappHref, onWhatsApp, onNavigate }: { keys: ActionK
         }
         if (k === 'pricing') {
           return (
-            <LocaleLink key={k} href="/#pricing" onClick={onNavigate} className={actionStyle}>
+            <LocaleLink key={k} href="/pricing" onClick={onNavigate} className={actionStyle}>
               <Tag aria-hidden /> {chat.actions.pricing}
             </LocaleLink>
           )

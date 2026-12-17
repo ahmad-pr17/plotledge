@@ -137,7 +137,7 @@ function Board({ s }: { s: Extract<Spec, { kind: 'board' }> }) {
                 <div key={n} style={{ '--i': ci + i + 1 } as React.CSSProperties} className="hx-row rounded-lg bg-card p-2.5 shadow-sm ring-1 ring-border">
                   <span className={cn('mb-1.5 grid size-6 place-items-center rounded-md', src)}><Icon className="size-3.5" /></span>
                   <p className="truncate text-[13px] font-semibold text-foreground">{n}</p>
-                  <p className="font-mono text-[10px] text-muted-foreground">{p}</p>
+                  <p className="font-mono text-[11px] text-muted-foreground">{p}</p>
                 </div>
               ))}
             </div>
@@ -177,7 +177,7 @@ function Doc({ s }: { s: Extract<Spec, { kind: 'doc' }> }) {
     <Frame url={s.url}>
       <div className="bg-muted/50 p-6">
         <div className="mx-auto max-w-[17rem] rounded-md bg-white p-5 shadow-md ring-1 ring-border">
-          <div className="flex items-center gap-2 border-b-2 border-foreground pb-2"><FileText className="size-4 text-primary" /><i className="h-2 w-24 rounded bg-foreground/80" /><span className="ms-auto font-mono text-[9px] text-muted-foreground">ALT-000045</span></div>
+          <div className="flex items-center gap-2 border-b-2 border-foreground pb-2"><FileText className="size-4 text-primary" /><i className="h-2 w-24 rounded bg-foreground/80" /><span className="ms-auto font-mono text-[11px] text-muted-foreground">ALT-000045</span></div>
           {[100, 92, 96, 70, 100, 88, 60].map((w, i) => <i key={i} style={{ width: `${w}%` }} className="mt-2.5 block h-1.5 rounded bg-border-strong/70" />)}
           <div className="mt-5 flex items-end justify-between"><i className="h-px w-16 bg-foreground" /><span className="grid size-10 rotate-[-12deg] place-items-center rounded-full border-2 border-primary text-primary"><Check className="size-5" /></span></div>
         </div>
@@ -223,11 +223,11 @@ function Phone({ s }: { s: Extract<Spec, { kind: 'phone' }> }) {
       <div className="overflow-hidden rounded-[1.8rem] bg-card">
         <div className="mx-auto mt-2 h-4 w-16 rounded-full bg-deep" />
         <div className="px-4 pb-5 pt-3">
-          <div className="flex items-center justify-between"><i className="h-2 w-16 rounded bg-foreground/80" /><span className="rounded-full bg-paid-soft px-2 py-px font-mono text-[9px] text-paid-ink">{s.url}</span></div>
+          <div className="flex items-center justify-between"><i className="h-2 w-16 rounded bg-foreground/80" /><span className="rounded-full bg-paid-soft px-2 py-px font-mono text-[11px] text-paid-ink">{s.url}</span></div>
           <div className="mt-3 rounded-xl bg-deep p-3 text-white"><i className="block h-1.5 w-10 rounded bg-white/40" /><p className="num mt-1 font-mono text-xl font-semibold">1,24,00,000</p><div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/20"><b className="hx-bar block h-full w-[66%] rounded-full bg-amber-400" /></div></div>
           {PEOPLE.slice(0, 3).map(([n, sub, a, t]) => (
             <div key={n} className="mt-2.5 flex items-center gap-2 border-b border-border/70 pb-2.5 last:border-0">
-              <i className={cn('size-2.5 rounded-full', dot[t])} /><span className="min-w-0 flex-1"><span className="block truncate text-xs font-semibold">{sub.split(' · ')[0]}</span><span className="block font-mono text-[10px] text-muted-foreground">{a}</span></span>
+              <i className={cn('size-2.5 rounded-full', dot[t])} /><span className="min-w-0 flex-1"><span className="block truncate text-xs font-semibold">{sub.split(' · ')[0]}</span><span className="block font-mono text-[11px] text-muted-foreground">{a}</span></span>
             </div>
           ))}
         </div>

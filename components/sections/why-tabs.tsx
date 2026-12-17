@@ -99,14 +99,14 @@ function LedgerPanel() {
             <table className="w-full text-start text-sm">
               <caption className="sr-only">{m.clear.tableCaption}</caption>
               <thead className="bg-muted text-xs tracking-normal text-muted-foreground">
-                <tr><th scope="col" className="px-3 py-2">{m.clear.columns.plot}</th><th scope="col" className="px-3 py-2">{m.clear.columns.amount}</th><th scope="col" className="px-3 py-2">{m.clear.columns.status}</th></tr>
+                <tr><th scope="col" className="px-1.5 min-[360px]:px-3 py-2">{m.clear.columns.plot}</th><th scope="col" className="px-1.5 min-[360px]:px-3 py-2">{m.clear.columns.amount}</th><th scope="col" className="px-1.5 min-[360px]:px-3 py-2">{m.clear.columns.status}</th></tr>
               </thead>
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.id} className="border-t border-border">
-                    <td className="num px-3 py-2.5 font-medium text-foreground">{r.plot}</td>
-                    <td className="num px-3 py-2.5 text-muted-foreground">{rs(r.amount)}</td>
-                    <td className="px-3 py-2.5">{badge(r.status)}</td>
+                    <td className="num px-1.5 min-[360px]:px-3 py-2.5 font-medium text-foreground">{r.plot}</td>
+                    <td className="num px-1.5 min-[360px]:px-3 py-2.5 text-muted-foreground">{rs(r.amount)}</td>
+                    <td className="px-1.5 min-[360px]:px-3 py-2.5">{badge(r.status)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -146,8 +146,8 @@ function LeadsBoard() {
                   {t.cards.filter((c) => c.col === ci).map((c) => (
                     <div key={c.name} className={cn('rounded-lg border border-border bg-card p-2.5 shadow-sm', 'lifted' in c && c.lifted && 'relative z-10 -rotate-2 scale-[1.04] border-amber-400 shadow-[0_14px_24px_-10px_rgb(6_56_42/.5)]', ci === 3 && 'border-paid/50')}>
                       <p className="text-[13px] font-semibold leading-tight">{c.name}</p>
-                      <span className={cn('mt-1.5 inline-block rounded px-1.5 py-0.5 text-[10px] font-semibold', sourceTone[c.kind as keyof typeof sourceTone])}>{c.source}</span>
-                      <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-muted-foreground"><span className="grid size-4 place-items-center rounded-full bg-paid-soft text-[9px] font-bold text-paid-ink">{c.owner[0]}</span>{c.owner}</p>
+                      <span className={cn('mt-1.5 inline-block rounded px-1.5 py-0.5 text-[11px] font-semibold', sourceTone[c.kind as keyof typeof sourceTone])}>{c.source}</span>
+                      <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-muted-foreground"><span className="grid size-4 place-items-center rounded-full bg-paid-soft text-[11px] font-bold text-paid-ink">{c.owner[0]}</span>{c.owner}</p>
                     </div>
                   ))}
                 </div>
@@ -248,7 +248,7 @@ function ReportsPanel() {
             {collectionsM.map((v, i) => (
               <div key={i} className="flex h-full flex-1 flex-col justify-end gap-1.5">
                 <span className="hx-bar block origin-bottom rounded-t-md bg-primary" style={{ height: `${(v / max) * 100}%`, transformOrigin: 'bottom', animationName: 'hx-grow', animationDelay: `${i * 0.07}s` }} />
-                <span className="text-center text-[10px] text-muted-foreground">{labels[i]}</span>
+                <span className="text-center text-[11px] text-muted-foreground">{labels[i]}</span>
               </div>
             ))}
           </div>

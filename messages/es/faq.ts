@@ -30,7 +30,7 @@ const faq: Messages['faq'] = {
     },
     {
       q: '¿Cuánto cuesta?',
-      a: 'Los planes comienzan en Rs 10,000 al mes con Silver. Gold cuesta Rs 40,000 al mes, y pagar por año ahorra 17% (dos meses gratis). Enterprise tiene un precio según el caso para desarrolladores con varias sucursales, fraccionamientos y grupos más grandes, así que hable con nosotros.',
+      a: 'Los planes comienzan en Rs 8,999 al mes con Silver. Gold cuesta Rs 39,999 al mes, y pagar por año ahorra hasta 15%. Enterprise tiene un precio según el caso para desarrolladores con varias sucursales, fraccionamientos y grupos más grandes, así que hable con nosotros.',
     },
     {
       q: '¿Hay una prueba gratuita?',

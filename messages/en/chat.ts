@@ -76,7 +76,7 @@ const chat = {
     {
       id: 'pricing',
       keywords: ['price', 'pricing', 'cost', 'plan', 'fee', 'kitn', 'qeemat', 'qimat', 'rate', 'free', 'قیمت'],
-      answer: 'Plans start at {silver} a month for Silver. Gold is {gold} a month, and paying yearly saves {pct}% (two months free). Enterprise is priced for multi-branch developers, societies and larger groups, so talk to us.',
+      answer: 'Plans start at {silver} a month for Silver. Gold is {gold} a month, and paying yearly saves up to {pct}%. Enterprise is priced for multi-branch developers, societies and larger groups, so talk to us.',
     },
     {
       id: 'import',

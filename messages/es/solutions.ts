@@ -9,7 +9,7 @@ const solutions: Messages['solutions'] = {
   breadcrumbFeatures: 'Funciones',
   demo: 'Agendar una demostración gratis',
   whatsapp: 'Chatear por WhatsApp',
-  trialNote: 'Prueba gratis de 15 días. Planes desde Rs 10,000 al mes.',
+  trialNote: 'Prueba gratis de 15 días. Planes desde Rs 8,999 al mes.',
   faqHeading: 'Preguntas frecuentes',
   relatedHeading: 'Relacionado',
   allFeatures: 'Todas las funciones',
@@ -17,7 +17,7 @@ const solutions: Messages['solutions'] = {
   pages: {
     'plot-management-software': {
       title: 'Software de gestión de lotes para Pakistán',
-      description: 'Software para corredores de lotes en Pakistán: proyectos, lotes, ventas, cuotas y recibos en un sistema. Prueba gratis 15 días, desde Rs 10,000 al mes.',
+      description: 'Software para corredores de lotes en Pakistán: proyectos, lotes, ventas, cuotas y recibos en un sistema. Prueba gratis 15 días, desde Rs 8,999 al mes.',
       h1: 'Software de gestión de lotes para corredores inmobiliarios en Pakistán',
       lead: 'Plot Ledge reúne cada proyecto, lote, comprador y pago en un solo lugar, para que dejes de armar la verdad con hojas de Excel, libretas y chats de WhatsApp.',
       sections: [
@@ -27,7 +27,7 @@ const solutions: Messages['solutions'] = {
       ],
       faqs: [
         { q: '¿Qué es un software de gestión de lotes?', a: 'Es un sistema que registra en un solo lugar tu inventario (proyectos, manzanas y lotes), tus ventas y tus cobros. Plot Ledge suma planes de cuotas, recibos, libro del cliente y reportes pensados para cómo trabajan los negocios de lotes en Pakistán.' },
-        { q: '¿Cuánto cuesta Plot Ledge?', a: 'Los planes empiezan en Rs 10,000 al mes con Silver. Gold cuesta Rs 40,000 al mes, y Enterprise es una cotización a la medida. Todos los planes inician con una prueba gratis de 15 días.' },
+        { q: '¿Cuánto cuesta Plot Ledge?', a: 'Los planes empiezan en Rs 8,999 al mes con Silver. Gold cuesta Rs 39,999 al mes, y Enterprise es una cotización a la medida. Todos los planes inician con una prueba gratis de 15 días.' },
         { q: '¿Puedo pasar mis datos actuales de Excel?', a: 'Sí. Los clientes y los lotes se pueden importar desde Excel o CSV, con una vista previa antes de guardar nada. Los pagos se capturan en el sistema para que se asienten bien en el libro. La importación masiva está en el plan Gold y superiores.' },
         { q: '¿Funciona en el celular?', a: 'Sí. Plot Ledge se instala en el celular desde un enlace, como una aplicación, sin pasar por una tienda de apps.' },
       ],

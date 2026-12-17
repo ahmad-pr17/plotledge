@@ -1,7 +1,7 @@
 // English text for the 'faq' namespace. See docs/i18n.md.
 // `items` must stay { q: string; a: string }[] (plain text): it also feeds the FAQPage structured data.
 // Prices and the trial length are written out in full here because structured data cannot fill placeholders.
-// Keep them in step with data/pricing.ts (Silver Rs 10,000, Gold Rs 40,000, 17% yearly saving, 15-day trial).
+// Keep them in step with data/pricing.ts (Silver Rs 8,999, Gold Rs 39,999, yearly saving up to 15%, 15-day trial).
 const faq = {
   eyebrow: 'Questions',
   title: 'Questions dealers ask before they switch',
@@ -32,7 +32,7 @@ const faq = {
     },
     {
       q: 'How much does it cost?',
-      a: 'Plans start at Rs 10,000 a month for Silver. Gold is Rs 40,000 a month, and paying yearly saves 17% (two months free). Enterprise is priced for multi-branch developers, societies and larger groups, so talk to us.',
+      a: 'Plans start at Rs 8,999 a month for Silver. Gold is Rs 39,999 a month, and paying yearly saves up to 15%. Enterprise is priced for multi-branch developers, societies and larger groups, so talk to us.',
     },
     {
       q: 'Is there a free trial?',

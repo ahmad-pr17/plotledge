@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/features', changeFrequency: 'monthly', priority: 0.8, locales: FEATURE_LOCALES },
     ...FEATURE_SLUGS.map((s) => ({ path: `/features/${s}`, changeFrequency: 'monthly' as const, priority: 0.7, locales: FEATURE_LOCALES })),
     ...SOLUTIONS.map((s) => ({ path: `/solutions/${s.slug}`, changeFrequency: 'monthly' as const, priority: 0.8, locales: SOLUTION_LOCALES })),
+    { path: '/pricing', changeFrequency: 'monthly', priority: 0.9 },
     { path: '/contact', changeFrequency: 'yearly', priority: 0.7 },
     { path: '/guides', changeFrequency: 'monthly', priority: 0.7, lastModified: latest },
     ...guides.map((g) => ({ path: `/guides/${g.slug}`, changeFrequency: 'yearly' as const, priority: 0.6, lastModified: g.date, locales: guideLocales(g) })),

@@ -40,7 +40,7 @@ export function renderText(text: string): ReactNode[] {
 /** A simple bordered table that scrolls sideways on narrow screens instead of breaking the page. */
 export function LegalTable({ head, rows, caption }: { head: string[]; rows: string[][]; caption: string }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-border bg-card" tabIndex={0} role="region" aria-label={caption}>
+    <div className="scroll-shadow overflow-x-auto rounded-xl border border-border" tabIndex={0} role="region" aria-label={caption}>
       <table className="w-full min-w-[34rem] border-collapse text-start text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead>

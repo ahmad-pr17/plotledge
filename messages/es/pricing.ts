@@ -3,11 +3,14 @@ import type { Messages } from '@/i18n/messages'
 const pricing: Messages['pricing'] = {
   eyebrow: 'Precios',
   title: 'Comience con una prueba gratuita. Elija un plan.',
-  description: 'Pruébelo gratis durante {days} días y luego elija un plan desde {price} al mes. Pague por año y ahorre {pct}%.',
+  description: 'Pruébelo gratis durante {days} días y luego elija un plan desde {price} al mes. Pague por año y ahorre hasta {pct}%.',
   tabs: { label: 'Tipo de plan', plans: 'Planes' },
-  billing: { label: 'Periodo de facturación', monthly: 'Mensual', yearly: 'Anual', save: 'Ahorre {pct}%' },
+  billing: { label: 'Periodo de facturación', monthly: 'Mensual', yearly: 'Anual', save: 'Ahorre hasta {pct}%' },
   currencyNote: { converted: 'Los importes en otras monedas son aproximados. La facturación es en rupias.', pkr: 'Precios en PKR' },
   compare: 'Compare todas las funciones',
+  fullPricing: 'Ver precios completos y preguntas frecuentes',
+  trustLine: 'Sin pago · Cancele cuando quiera',
+  tryFree: 'Pruébalo gratis',
   card: {
     bestOffer: 'La mejor oferta',
     startHere: 'Comience aquí',
@@ -22,16 +25,16 @@ const pricing: Messages['pricing'] = {
     enterpriseNote: 'Precio según su fraccionamiento o grupo',
     approx: 'Aproximadamente {amount} al mes',
     sendMessage: 'Enviar un mensaje',
-    startTrial: 'Iniciar prueba gratuita',
+    startTrial: 'Empieza gratis ahora',
     bookDemo: 'Agendar una demo',
     comparePlans: 'Comparar planes',
     enterpriseWhatsappMessage: 'Hola Plot Ledge, me gustaría hablar sobre el plan Enterprise para nuestro fraccionamiento.',
   },
   plans: {
-    trial: { highlights: ['{days} días, sin necesidad de pago', 'Operaciones, mensualidades y recibos', 'Recibos con folio único'] },
-    silver: { highlights: ['1 sucursal, 5 proyectos', 'Hasta 1,000 lotes y 250 operaciones activas', '3 empleados administrativos y 10 vendedores', 'Operaciones, mensualidades, prospectos y recibos'] },
-    gold: { highlights: ['Todo lo de Silver', '3 sucursales, 25 proyectos', 'Hasta 10,000 lotes y 2,500 operaciones activas', '8 empleados administrativos y 40 vendedores', 'Inversionistas, cuentas mutuas entre agentes y libro de formularios', 'Importación de Excel, respaldo y soporte prioritario'] },
-    enterprise: { highlights: ['Todo lo de Gold', 'Sucursales, proyectos, lotes y operaciones ilimitados', 'Empleados administrativos y vendedores ilimitados', 'Préstamos, libro mayor y reportes entre sucursales', 'Ayuda con la migración de datos y soporte dedicado'] },
+    trial: { audience: 'Comprueba si te sirve, sin pagar', highlights: ['{days} días, sin necesidad de pago', 'Operaciones, mensualidades y recibos', 'Recibos con folio único'] },
+    silver: { audience: 'Para una oficina o un equipo pequeño de corredores', highlights: ['1 sucursal, 5 proyectos', 'Hasta 1,000 lotes y 250 operaciones activas', '3 empleados administrativos y 10 vendedores', 'Operaciones, mensualidades, prospectos y recibos'] },
+    gold: { audience: 'Para equipos en crecimiento con inversionistas y sucursales', highlights: ['Todo lo de Silver', '3 sucursales, 25 proyectos', 'Hasta 10,000 lotes y 2,500 operaciones activas', '8 empleados administrativos y 40 vendedores', 'Inversionistas, cuentas mutuas entre agentes y libro de formularios', 'Importación de Excel, respaldo y soporte prioritario'] },
+    enterprise: { audience: 'Para fraccionamientos y desarrolladores con equipos grandes', highlights: ['Todo lo de Gold', 'Sucursales, proyectos, lotes y operaciones ilimitados', 'Empleados administrativos y vendedores ilimitados', 'Préstamos, libro mayor y reportes entre sucursales', 'Ayuda con la migración de datos y soporte dedicado'] },
   },
   table: {
     caption: 'Comparación de funciones de los planes Silver, Gold y Enterprise',
@@ -40,6 +43,8 @@ const pricing: Messages['pricing'] = {
     notIncluded: 'No incluido',
     unlimited: 'Ilimitado',
     support: { standard: 'Estándar', priority: 'Prioritario', dedicated: 'Dedicado, con SLA' },
+    /** Section headings inside the comparison table. */
+    groups: { limits: 'Límites del plan', core: 'En todos los planes', gold: 'Gold y superiores', enterprise: 'Solo Enterprise' },
     rows: {
       branches: 'Sucursales',
       projects: 'Proyectos',

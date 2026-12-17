@@ -71,7 +71,7 @@ const chat: Messages['chat'] = {
     {
       id: 'pricing',
       keywords: ['prix', 'tarif', 'tarifs', 'tarification', 'coût', 'cout', 'combien', 'abonnement', 'formule', 'forfait', 'gratuit', 'price', 'pricing', 'cost', 'plan'],
-      answer: 'Les formules commencent à {silver} par mois pour Silver. Gold coûte {gold} par mois, et le paiement annuel permet d’économiser {pct}% (deux mois offerts). Enterprise est tarifé pour les promoteurs multi-agences, les lotissements et les grands groupes : contactez-nous.',
+      answer: 'Les formules commencent à {silver} par mois pour Silver. Gold coûte {gold} par mois, et le paiement annuel permet d’économiser jusqu’à {pct}%. Enterprise est tarifé pour les promoteurs multi-agences, les lotissements et les grands groupes : contactez-nous.',
     },
     {
       id: 'import',

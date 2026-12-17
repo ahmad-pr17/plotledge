@@ -3,11 +3,14 @@
 const pricing = {
   eyebrow: 'Pricing',
   title: 'Start with a free trial. Pick a plan.',
-  description: 'Try it free for {days} days, then plans from {price} a month. Pay yearly and save {pct}%.',
+  description: 'Try it free for {days} days, then plans from {price} a month. Pay yearly and save up to {pct}%.',
   tabs: { label: 'Plan type', plans: 'Plans' },
-  billing: { label: 'Billing period', monthly: 'Monthly', yearly: 'Yearly', save: 'Save {pct}%' },
+  billing: { label: 'Billing period', monthly: 'Monthly', yearly: 'Yearly', save: 'Save up to {pct}%' },
   currencyNote: { converted: 'Amounts in other currencies are approximate. Billing is in rupees.', pkr: 'Prices in PKR' },
   compare: 'Compare every feature',
+  fullPricing: 'See full pricing and FAQ',
+  trustLine: 'No payment needed · Cancel anytime',
+  tryFree: 'Try for free',
   card: {
     bestOffer: 'Best offer',
     startHere: 'Start here',
@@ -22,17 +25,17 @@ const pricing = {
     enterpriseNote: 'Priced for your society or group',
     approx: 'About {amount} per month',
     sendMessage: 'Send a message',
-    startTrial: 'Start free trial',
+    startTrial: 'Start for free now',
     bookDemo: 'Book a demo',
     comparePlans: 'Compare plans',
     enterpriseWhatsappMessage: 'Hi Plot Ledge, I would like to talk about the Enterprise plan for our society.',
   },
   /** Highlights per plan, keyed by plan id. */
   plans: {
-    trial: { highlights: ['{days} days, no payment needed', 'Deals, installments and receipts', 'Receipts with unique IDs'] },
-    silver: { highlights: ['1 branch, 5 projects', 'Up to 1,000 plots and 250 active deals', '3 staff and 10 salespersons', 'Deals, installments, leads and receipts'] },
-    gold: { highlights: ['Everything in Silver', '3 branches, 25 projects', 'Up to 10,000 plots and 2,500 active deals', '8 staff and 40 salespersons', 'Investors, dealer mutuals and forms ledger', 'Excel import, backup and priority support'] },
-    enterprise: { highlights: ['Everything in Gold', 'Unlimited branches, projects, plots and deals', 'Unlimited staff and salespersons', 'Loans, general ledger and cross-branch reports', 'Data migration help and dedicated support'] },
+    trial: { audience: 'See if it fits, with no payment', highlights: ['{days} days, no payment needed', 'Deals, installments and receipts', 'Receipts with unique IDs'] },
+    silver: { audience: 'For one office or a small dealer team', highlights: ['1 branch, 5 projects', 'Up to 1,000 plots and 250 active deals', '3 staff and 10 salespersons', 'Deals, installments, leads and receipts'] },
+    gold: { audience: 'For growing teams with investors and branches', highlights: ['Everything in Silver', '3 branches, 25 projects', 'Up to 10,000 plots and 2,500 active deals', '8 staff and 40 salespersons', 'Investors, dealer mutuals and forms ledger', 'Excel import, backup and priority support'] },
+    enterprise: { audience: 'For societies and developers with large teams', highlights: ['Everything in Gold', 'Unlimited branches, projects, plots and deals', 'Unlimited staff and salespersons', 'Loans, general ledger and cross-branch reports', 'Data migration help and dedicated support'] },
   },
   table: {
     caption: 'Feature comparison of the Silver, Gold and Enterprise plans',
@@ -41,6 +44,8 @@ const pricing = {
     notIncluded: 'Not included',
     unlimited: 'Unlimited',
     support: { standard: 'Standard', priority: 'Priority', dedicated: 'Dedicated, with SLA' },
+    /** Section headings inside the comparison table. */
+    groups: { limits: 'Plan limits', core: 'In every plan', gold: 'Gold and above', enterprise: 'Enterprise only' },
     /** Row labels keyed by the row ids in data/pricing.ts. */
     rows: {
       branches: 'Branches',

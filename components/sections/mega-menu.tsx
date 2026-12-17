@@ -17,7 +17,7 @@ export function MegaMenuPanel({ onNavigate }: { onNavigate: () => void }) {
         <div key={g.title} className="flex flex-col gap-1">
           <p className="mb-2 flex items-center gap-2 border-b border-border pb-2 font-mono text-xs font-semibold uppercase tracking-widest text-[var(--eyebrow)]">
             {g.title}
-            {'gold' in g && g.gold && <span className="rounded-full bg-pending-soft px-2 py-px text-[10px] font-bold normal-case tracking-normal text-pending-ink">{m.goldTag}</span>}
+            {'gold' in g && g.gold && <span className="rounded-full bg-pending-soft px-2 py-px text-[11px] font-bold normal-case tracking-normal text-pending-ink">{m.goldTag}</span>}
           </p>
           {g.items.map((it, ii) => {
             const Icon = MEGA_MENU_ICONS[gi][ii]

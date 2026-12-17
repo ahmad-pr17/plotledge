@@ -71,7 +71,7 @@ const chat: Messages['chat'] = {
     {
       id: 'pricing',
       keywords: ['prezzo', 'prezzi', 'costo', 'costi', 'quanto costa', 'piano', 'piani', 'abbonamento', 'tariffa', 'tariffe', 'canone', 'gratis', 'gratuito', 'price', 'pricing'],
-      answer: 'I piani partono da {silver} al mese per Silver. Gold costa {gold} al mese e con il pagamento annuale risparmi il {pct}% (due mesi gratis). Enterprise ha un prezzo definito per sviluppatori con più filiali, lottizzazioni e gruppi più grandi, quindi contattaci.',
+      answer: 'I piani partono da {silver} al mese per Silver. Gold costa {gold} al mese e con il pagamento annuale risparmi fino al {pct}%. Enterprise ha un prezzo definito per sviluppatori con più filiali, lottizzazioni e gruppi più grandi, quindi contattaci.',
     },
     {
       id: 'import',

@@ -20,7 +20,7 @@ export async function Footer() {
       heading: f.product.heading,
       links: [
         { label: f.product.features, href: '/features' },
-        { label: f.product.pricing, href: '/#pricing' },
+        { label: f.product.pricing, href: '/pricing' },
         { label: f.product.faq, href: '/#faq' },
       ],
     },
@@ -87,7 +87,7 @@ export async function Footer() {
         </div>
       </Container>
       <div className="border-t border-white/10">
-        <Container className="flex flex-col gap-1 py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
+        <Container className="flex flex-col gap-1 pb-24 pt-5 text-xs sm:flex-row sm:items-center sm:justify-between sm:pb-5">
           <span>{fmt(f.copyright, { year: new Date().getFullYear() })}</span>
           <span className="flex flex-wrap items-center gap-4">
             <LocaleLink href="/privacy" className="inline-flex min-h-11 min-w-11 items-center justify-center px-1 hover:text-white">{f.privacyShort}</LocaleLink>

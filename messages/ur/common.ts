@@ -21,7 +21,7 @@ const common: Messages['common'] = {
     closeMenu: 'مینو بند کریں',
   },
   header: {
-    login: 'لاگ ان',
+    login: 'پہلے سے صارف ہیں؟',
     signup: 'مفت ٹرائل شروع کریں',
     demo: 'ڈیمو بک کریں',
     demoFree: 'مفت ڈیمو بک کریں',

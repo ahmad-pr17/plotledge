@@ -30,7 +30,7 @@ const faq: Messages['faq'] = {
     },
     {
       q: 'Combien ça coûte ?',
-      a: 'Les formules commencent à Rs 10,000 par mois pour Silver. Gold coûte Rs 40,000 par mois, et le paiement annuel permet d’économiser 17% (deux mois offerts). Enterprise est tarifé pour les promoteurs multi-agences, les lotissements et les grands groupes : contactez-nous.',
+      a: 'Les formules commencent à Rs 8,999 par mois pour Silver. Gold coûte Rs 39,999 par mois, et le paiement annuel permet d’économiser jusqu’à 15%. Enterprise est tarifé pour les promoteurs multi-agences, les lotissements et les grands groupes : contactez-nous.',
     },
     {
       q: 'Y a-t-il un essai gratuit ?',

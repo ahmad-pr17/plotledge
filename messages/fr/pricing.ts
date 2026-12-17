@@ -3,11 +3,14 @@ import type { Messages } from '@/i18n/messages'
 const pricing: Messages['pricing'] = {
   eyebrow: 'Tarifs',
   title: 'Commencez par un essai gratuit. Choisissez une formule.',
-  description: 'Essayez gratuitement pendant {days} jours, puis des formules à partir de {price} par mois. Payez à l’année et économisez {pct}%.',
+  description: 'Essayez gratuitement pendant {days} jours, puis des formules à partir de {price} par mois. Payez à l’année et économisez jusqu’à {pct}%.',
   tabs: { label: 'Type de formule', plans: 'Formules' },
-  billing: { label: 'Période de facturation', monthly: 'Mensuelle', yearly: 'Annuelle', save: 'Économisez {pct}%' },
+  billing: { label: 'Période de facturation', monthly: 'Mensuelle', yearly: 'Annuelle', save: 'Économisez jusqu’à {pct}%' },
   currencyNote: { converted: 'Les montants dans les autres devises sont approximatifs. La facturation se fait en roupies.', pkr: 'Prix en PKR' },
   compare: 'Comparer toutes les fonctionnalités',
+  fullPricing: 'Voir les tarifs complets et la FAQ',
+  trustLine: 'Sans paiement · Annulation à tout moment',
+  tryFree: 'Essayer gratuitement',
   card: {
     bestOffer: 'Meilleure offre',
     startHere: 'Commencez ici',
@@ -22,16 +25,16 @@ const pricing: Messages['pricing'] = {
     enterpriseNote: 'Tarif adapté à votre lotissement ou à votre groupe',
     approx: 'Environ {amount} par mois',
     sendMessage: 'Envoyer un message',
-    startTrial: 'Démarrer l’essai gratuit',
+    startTrial: 'Commencer gratuitement',
     bookDemo: 'Réserver une démo',
     comparePlans: 'Comparer les formules',
     enterpriseWhatsappMessage: 'Bonjour Plot Ledge, je souhaiterais parler de la formule Enterprise pour notre lotissement.',
   },
   plans: {
-    trial: { highlights: ['{days} jours, aucun paiement requis', 'Ventes, échéances et reçus', 'Reçus avec identifiant unique'] },
-    silver: { highlights: ['1 agence, 5 projets', 'Jusqu’à 1,000 parcelles et 250 ventes actives', '3 membres du personnel et 10 commerciaux', 'Ventes, échéances, prospects et reçus'] },
-    gold: { highlights: ['Tout ce qui est inclus dans Silver', '3 agences, 25 projets', 'Jusqu’à 10,000 parcelles et 2,500 ventes actives', '8 membres du personnel et 40 commerciaux', 'Investisseurs, comptes mutuels entre agents et registre des formulaires', 'Import Excel, sauvegarde et assistance prioritaire'] },
-    enterprise: { highlights: ['Tout ce qui est inclus dans Gold', 'Agences, projets, parcelles et ventes illimités', 'Personnel et commerciaux illimités', 'Prêts, grand livre et rapports consolidés multi-agences', 'Aide à la migration des données et assistance dédiée'] },
+    trial: { audience: 'Voyez si ça vous convient, sans paiement', highlights: ['{days} jours, aucun paiement requis', 'Ventes, échéances et reçus', 'Reçus avec identifiant unique'] },
+    silver: { audience: 'Pour un bureau ou une petite équipe de revendeurs', highlights: ['1 agence, 5 projets', 'Jusqu’à 1,000 parcelles et 250 ventes actives', '3 membres du personnel et 10 commerciaux', 'Ventes, échéances, prospects et reçus'] },
+    gold: { audience: 'Pour les équipes en croissance avec investisseurs et succursales', highlights: ['Tout ce qui est inclus dans Silver', '3 agences, 25 projets', 'Jusqu’à 10,000 parcelles et 2,500 ventes actives', '8 membres du personnel et 40 commerciaux', 'Investisseurs, comptes mutuels entre agents et registre des formulaires', 'Import Excel, sauvegarde et assistance prioritaire'] },
+    enterprise: { audience: 'Pour les lotissements et promoteurs avec de grandes équipes', highlights: ['Tout ce qui est inclus dans Gold', 'Agences, projets, parcelles et ventes illimités', 'Personnel et commerciaux illimités', 'Prêts, grand livre et rapports consolidés multi-agences', 'Aide à la migration des données et assistance dédiée'] },
   },
   table: {
     caption: 'Comparaison des fonctionnalités des formules Silver, Gold et Enterprise',
@@ -40,6 +43,8 @@ const pricing: Messages['pricing'] = {
     notIncluded: 'Non inclus',
     unlimited: 'Illimité',
     support: { standard: 'Standard', priority: 'Prioritaire', dedicated: 'Dédiée, avec SLA' },
+    /** Section headings inside the comparison table. */
+    groups: { limits: 'Limites de la formule', core: 'Dans toutes les formules', gold: 'Gold et supérieures', enterprise: 'Enterprise uniquement' },
     rows: {
       branches: 'Agences',
       projects: 'Projets',

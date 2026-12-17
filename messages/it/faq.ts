@@ -30,7 +30,7 @@ const faq: Messages['faq'] = {
     },
     {
       q: 'Quanto costa?',
-      a: 'I piani partono da Rs 10,000 al mese per Silver. Gold costa Rs 40,000 al mese e con il pagamento annuale risparmi il 17% (due mesi gratis). Enterprise ha un prezzo definito per sviluppatori con più filiali, lottizzazioni e gruppi più grandi, quindi contattaci.',
+      a: 'I piani partono da Rs 8,999 al mese per Silver. Gold costa Rs 39,999 al mese e con il pagamento annuale risparmi fino al 15%. Enterprise ha un prezzo definito per sviluppatori con più filiali, lottizzazioni e gruppi più grandi, quindi contattaci.',
     },
     {
       q: 'C’è una prova gratuita?',

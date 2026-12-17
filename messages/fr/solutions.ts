@@ -10,7 +10,7 @@ const solutions: Messages['solutions'] = {
   breadcrumbFeatures: 'Fonctionnalités',
   demo: 'Réserver une démo gratuite',
   whatsapp: 'Discuter sur WhatsApp',
-  trialNote: 'Essai gratuit de 15 jours. Offres à partir de Rs 10,000 par mois.',
+  trialNote: 'Essai gratuit de 15 jours. Offres à partir de Rs 8,999 par mois.',
   faqHeading: 'Questions fréquentes',
   relatedHeading: 'À lire aussi',
   allFeatures: 'Toutes les fonctionnalités',
@@ -18,7 +18,7 @@ const solutions: Messages['solutions'] = {
   pages: {
     'plot-management-software': {
       title: 'Logiciel de gestion de parcelles au Pakistan',
-      description: 'Logiciel de gestion de parcelles pour agents pakistanais : projets, parcelles, ventes, échéances, reçus. Essai gratuit 15 jours, dès Rs 10,000 par mois.',
+      description: 'Logiciel de gestion de parcelles pour agents pakistanais : projets, parcelles, ventes, échéances, reçus. Essai gratuit 15 jours, dès Rs 8,999 par mois.',
       h1: 'Logiciel de gestion de parcelles pour les agents immobiliers au Pakistan',
       lead: 'Plot Ledge réunit en un seul endroit chaque projet, parcelle, acheteur et paiement, pour que vous n’ayez plus à reconstituer la vérité à partir de feuilles Excel, de carnets et de discussions WhatsApp.',
       sections: [
@@ -28,7 +28,7 @@ const solutions: Messages['solutions'] = {
       ],
       faqs: [
         { q: 'Qu’est-ce qu’un logiciel de gestion de parcelles ?', a: 'C’est un système qui enregistre au même endroit votre inventaire (projets, blocs et parcelles), vos ventes et vos encaissements. Plot Ledge y ajoute les échéanciers, les reçus, un registre client et des rapports pensés pour le fonctionnement des activités de parcelles au Pakistan.' },
-        { q: 'Combien coûte Plot Ledge ?', a: 'Les offres commencent à Rs 10,000 par mois pour Silver. Gold coûte Rs 40,000 par mois, et Enterprise est sur devis. Chaque offre débute par un essai gratuit de 15 jours.' },
+        { q: 'Combien coûte Plot Ledge ?', a: 'Les offres commencent à Rs 8,999 par mois pour Silver. Gold coûte Rs 39,999 par mois, et Enterprise est sur devis. Chaque offre débute par un essai gratuit de 15 jours.' },
         { q: 'Puis-je reprendre mes données Excel existantes ?', a: 'Oui. Les clients et les parcelles peuvent être importés depuis Excel ou CSV, avec un aperçu avant tout enregistrement. Les paiements sont saisis dans le système pour être inscrits correctement au registre. L’import en masse est disponible à partir de l’offre Gold.' },
         { q: 'Fonctionne-t-il sur téléphone ?', a: 'Oui. Plot Ledge s’installe sur un téléphone à partir d’un lien, comme une application, sans passer par une boutique d’applications.' },
       ],

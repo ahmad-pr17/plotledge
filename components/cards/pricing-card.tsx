@@ -3,11 +3,12 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { CircleCheck, MessageCircle } from 'lucide-react'
 import { ButtonLink } from '@/components/shared/button-link'
+import { LocaleLink } from '@/components/shared/locale-link'
 import { SpotlightCard } from '@/components/shared/spotlight-card'
 import { formatPrice, type Rates } from '@/lib/currency'
 import { useLocale, useMessages } from '@/i18n/client'
 import { fmt } from '@/i18n/text'
-import { DEMO_URL, whatsappLink } from '@/lib/site'
+import { CRM_SIGNUP_URL, DEMO_URL, whatsappLink } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import { TRIAL, type Plan } from '@/data/pricing'
 
@@ -26,6 +27,7 @@ export function PricingCard({ plan, yearly, currency, rates, onCompare }: Props)
 
   return (
     <SpotlightCard
+      data-place={`plan-${plan.id}`}
       variant={featured ? 'glass' : 'solid'}
       className={cn(
         'relative flex h-full flex-col p-6 sm:p-7',
@@ -64,6 +66,8 @@ export function PricingCard({ plan, yearly, currency, rates, onCompare }: Props)
         )}
       </div>
 
+      <p className={cn('mt-3 text-sm font-medium leading-5', featured ? 'text-white' : 'text-foreground')}>{m.plans[plan.id].audience}</p>
+
       <p className={cn('num mt-2 min-h-10 text-sm leading-5', featured ? 'text-emerald-100/80' : 'text-muted-foreground')}>
         {trial && c.noPayment}
         {!trial && plan.yearlyTotal && (yearly
@@ -84,25 +88,25 @@ export function PricingCard({ plan, yearly, currency, rates, onCompare }: Props)
         ))}
       </ul>
 
-      <div className="mt-8 flex flex-wrap gap-2">
+      <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         {plan.id === 'enterprise' ? (
           <>
-            <ButtonLink href={whatsappLink(c.enterpriseWhatsappMessage)} variant="primary" className="flex-1">
+            <ButtonLink href={whatsappLink(c.enterpriseWhatsappMessage)} variant="primary" className="w-full sm:w-auto sm:flex-1">
               <MessageCircle aria-hidden="true" /> WhatsApp
             </ButtonLink>
-            <ButtonLink href={DEMO_URL} variant="secondary" className="flex-1">{c.sendMessage}</ButtonLink>
+            <ButtonLink href={DEMO_URL} variant="secondary" className="w-full sm:w-auto sm:flex-1">{c.sendMessage}</ButtonLink>
           </>
         ) : (
           <>
-            <ButtonLink href={DEMO_URL} variant={featured || trial ? 'primary' : 'secondary'} className="flex-1">
-              {trial ? c.startTrial : c.bookDemo}
+            <ButtonLink href={CRM_SIGNUP_URL} variant={featured || trial ? 'primary' : 'secondary'} className="w-full sm:w-auto sm:flex-1">
+              {c.startTrial}
             </ButtonLink>
             {onCompare && (
               <button
                 type="button"
                 onClick={onCompare}
                 className={cn(
-                  'inline-flex min-h-11 flex-1 items-center justify-center rounded-full px-5 text-sm font-semibold transition-colors',
+                  'inline-flex min-h-11 w-full items-center sm:w-auto sm:flex-1 justify-center rounded-full px-5 text-sm font-semibold transition-colors',
                   featured ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-muted text-foreground hover:bg-secondary',
                 )}
               >
@@ -112,6 +116,11 @@ export function PricingCard({ plan, yearly, currency, rates, onCompare }: Props)
           </>
         )}
       </div>
+      {plan.id !== 'enterprise' && (
+        <p className="mt-3 text-center text-sm">
+          <LocaleLink href={DEMO_URL} className={cn('inline-flex min-h-11 items-center font-semibold underline underline-offset-4', featured ? 'text-emerald-100 hover:text-white' : 'text-primary')}>{c.bookDemo}</LocaleLink>
+        </p>
+      )}
     </SpotlightCard>
   )
 }

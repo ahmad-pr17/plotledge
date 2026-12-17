@@ -3,11 +3,14 @@ import type { Messages } from '@/i18n/messages'
 const pricing: Messages['pricing'] = {
   eyebrow: '价格',
   title: '先免费试用，再选择套餐。',
-  description: '免费试用 {days} 天，之后套餐每月 {price} 起。按年付费可节省 {pct}%。',
+  description: '免费试用 {days} 天，之后套餐每月 {price} 起。按年付费最高可节省 {pct}%。',
   tabs: { label: '套餐类型', plans: '套餐' },
-  billing: { label: '计费周期', monthly: '按月', yearly: '按年', save: '节省 {pct}%' },
+  billing: { label: '计费周期', monthly: '按月', yearly: '按年', save: '最高节省 {pct}%' },
   currencyNote: { converted: '其他货币的金额仅为约数，实际以卢比结算。', pkr: '价格以巴基斯坦卢比（PKR）计' },
   compare: '对比全部功能',
+  fullPricing: '查看完整价格和常见问题',
+  trustLine: '无需付款 · 随时取消',
+  tryFree: '免费试用',
   card: {
     bestOffer: '超值之选',
     startHere: '从这里开始',
@@ -22,16 +25,16 @@ const pricing: Messages['pricing'] = {
     enterpriseNote: '根据您的住宅项目或集团报价',
     approx: '约 {amount} / 月',
     sendMessage: '发送消息',
-    startTrial: '开始免费试用',
+    startTrial: '立即免费开始',
     bookDemo: '预约演示',
     comparePlans: '对比套餐',
     enterpriseWhatsappMessage: '您好，Plot Ledge，我想为我们的住宅项目了解 Enterprise 套餐。',
   },
   plans: {
-    trial: { highlights: ['{days} 天，无需付款', '交易、分期付款和收据', '收据编号唯一'] },
-    silver: { highlights: ['1 个分支机构，5 个项目', '最多 1,000 块地块和 250 笔进行中的交易', '3 名员工和 10 名销售员', '交易、分期付款、销售线索和收据'] },
-    gold: { highlights: ['包含 Silver 的全部功能', '3 个分支机构，25 个项目', '最多 10,000 块地块和 2,500 笔进行中的交易', '8 名员工和 40 名销售员', '投资人、经纪人往来账和表单台账', 'Excel 导入、数据备份和优先支持'] },
-    enterprise: { highlights: ['包含 Gold 的全部功能', '分支机构、项目、地块和交易数量不限', '员工和销售员数量不限', '贷款、总账和跨分支机构报表', '数据迁移协助和专属支持'] },
+    trial: { audience: '免费试用，看看是否适合你', highlights: ['{days} 天，无需付款', '交易、分期付款和收据', '收据编号唯一'] },
+    silver: { audience: '适合单个办公室或小型经销团队', highlights: ['1 个分支机构，5 个项目', '最多 1,000 块地块和 250 笔进行中的交易', '3 名员工和 10 名销售员', '交易、分期付款、销售线索和收据'] },
+    gold: { audience: '适合有投资人和多个分支的成长型团队', highlights: ['包含 Silver 的全部功能', '3 个分支机构，25 个项目', '最多 10,000 块地块和 2,500 笔进行中的交易', '8 名员工和 40 名销售员', '投资人、经纪人往来账和表单台账', 'Excel 导入、数据备份和优先支持'] },
+    enterprise: { audience: '适合住宅小区和大团队的开发商', highlights: ['包含 Gold 的全部功能', '分支机构、项目、地块和交易数量不限', '员工和销售员数量不限', '贷款、总账和跨分支机构报表', '数据迁移协助和专属支持'] },
   },
   table: {
     caption: 'Silver、Gold 和 Enterprise 套餐功能对比',
@@ -40,6 +43,8 @@ const pricing: Messages['pricing'] = {
     notIncluded: '不包含',
     unlimited: '不限',
     support: { standard: '标准', priority: '优先', dedicated: '专属，含 SLA' },
+    /** Section headings inside the comparison table. */
+    groups: { limits: '套餐限额', core: '所有套餐均包含', gold: 'Gold 及以上', enterprise: '仅限 Enterprise' },
     rows: {
       branches: '分支机构',
       projects: '项目',

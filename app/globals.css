@@ -249,6 +249,17 @@
 
 /* Scrollbar-friendly table wrappers */
 .table-scroll { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+/* The pricing table fits at every width (fixed columns), so it never scrolls sideways and its header can stay under the navbar. */
+.pricing-scroll { overflow: visible; }
+/* Wide tables that do scroll: soft edge shadows show that there is more to the side. */
+.scroll-shadow {
+  background:
+    linear-gradient(to right, var(--card) 30%, transparent) 0 0 / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--card) 30%, transparent) 100% 0 / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / .2), transparent) 0 0 / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / .2), transparent) 100% 0 / 14px 100% no-repeat scroll;
+  background-color: var(--card);
+}
 
 /* Chat widget. Transform and opacity only. */
 @keyframes chat-dot { 0%, 80%, 100% { opacity: .3; } 40% { opacity: 1; } }

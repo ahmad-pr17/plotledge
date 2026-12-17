@@ -83,7 +83,7 @@ export default async function FeaturesPage() {
                         <span className="flex flex-col">
                           <span className="flex items-center gap-2 text-[15px] font-semibold leading-snug text-foreground">
                             {item.title}
-                            {tier && <span className="rounded-full bg-pending-soft px-2 py-px text-[10px] font-bold text-pending-ink">{tier === 'gold' ? megaMenu.goldTag : 'Enterprise'}</span>}
+                            {tier && <span className="rounded-full bg-pending-soft px-2 py-px text-[11px] font-bold text-pending-ink">{tier === 'gold' ? megaMenu.goldTag : 'Enterprise'}</span>}
                           </span>
                           <span className="text-[13px] leading-snug text-muted-foreground">{item.desc}</span>
                         </span>

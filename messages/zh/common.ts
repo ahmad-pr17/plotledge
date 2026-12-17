@@ -21,7 +21,7 @@ const common: Messages['common'] = {
     closeMenu: '关闭菜单',
   },
   header: {
-    login: '登录',
+    login: '已有账号？',
     signup: '开始免费试用',
     demo: '预约演示',
     demoFree: '预约免费演示',

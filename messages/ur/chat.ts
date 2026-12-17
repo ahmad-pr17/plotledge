@@ -77,7 +77,7 @@ const chat: Messages['chat'] = {
     {
       id: 'pricing',
       keywords: ['قیمت', 'کتنا', 'کتنی', 'فیس', 'ریٹ', 'پلان', 'مفت', 'qeemat', 'qimat', 'kitna', 'kitni', 'kitne ka', 'price', 'pricing', 'cost', 'plan', 'fee', 'rate', 'free'],
-      answer: 'پلانز Silver کے لیے {silver} ماہانہ سے شروع ہوتے ہیں۔ Gold {gold} ماہانہ ہے، اور سالانہ ادائیگی پر {pct}% بچت ہوتی ہے (دو مہینے مفت)۔ Enterprise ملٹی برانچ ڈیولپرز، سوسائٹیوں اور بڑے گروپس کے لیے ہے، اس لیے ہم سے بات کریں۔',
+      answer: 'پلانز Silver کے لیے {silver} ماہانہ سے شروع ہوتے ہیں۔ Gold {gold} ماہانہ ہے، اور سالانہ ادائیگی پر {pct}% تک بچت ہوتی ہے۔ Enterprise ملٹی برانچ ڈیولپرز، سوسائٹیوں اور بڑے گروپس کے لیے ہے، اس لیے ہم سے بات کریں۔',
     },
     {
       id: 'import',

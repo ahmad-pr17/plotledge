@@ -2,12 +2,12 @@ import enPricing from '@/messages/en/pricing'
 import { fmt } from '@/i18n/text'
 
 /** Paid prices in rupees. Mirrors the CRM plan catalog (server/config/planCatalog.js in the CRM repo). */
-export const SILVER_MONTHLY = 10000
-export const SILVER_YEARLY = 100000
-export const GOLD_MONTHLY = 40000
-export const GOLD_YEARLY = 400000
-/** Yearly is two months free: (12 x monthly - yearly) / (12 x monthly), rounded. */
-export const YEARLY_SAVING_PERCENT = 17
+export const SILVER_MONTHLY = 8999
+export const SILVER_YEARLY = 95988
+export const GOLD_MONTHLY = 39999
+export const GOLD_YEARLY = 407988
+/** Yearly is priced at 7,999 and 33,999 a month. Saving against paying monthly: Silver 11% (12,000 of 107,988), Gold 15% (72,000 of 479,988). The page says "up to" this best figure. */
+export const YEARLY_SAVING_PERCENT = 15
 
 /** Free trial offered before any paid plan. Limits are fixed so the trial stays small. */
 export const TRIAL = {
@@ -73,12 +73,14 @@ export const plans: Plan[] = [
 export type Cell = boolean | number | 'unlimited' | 'standard' | 'priority' | 'dedicated'
 
 /** `id` keys the row label in messages (pricing.table.rows). */
-export type ComparisonRow = { id: string } & Record<Exclude<PlanId, 'trial'>, Cell>
+/** Sections of the comparison table. `support` has no heading of its own. */
+export type RowGroup = 'limits' | 'core' | 'gold' | 'enterprise' | 'support'
+export type ComparisonRow = { id: string; group: RowGroup } & Record<Exclude<PlanId, 'trial'>, Cell>
 
-const row = (id: string, silver: Cell, gold: Cell, enterprise: Cell): ComparisonRow => ({ id, silver, gold, enterprise })
-const all = (id: string): ComparisonRow => row(id, true, true, true)
-const goldUp = (id: string): ComparisonRow => row(id, false, true, true)
-const enterpriseOnly = (id: string): ComparisonRow => row(id, false, false, true)
+const row = (id: string, silver: Cell, gold: Cell, enterprise: Cell, group: RowGroup = 'limits'): ComparisonRow => ({ id, group, silver, gold, enterprise })
+const all = (id: string): ComparisonRow => row(id, true, true, true, 'core')
+const goldUp = (id: string): ComparisonRow => row(id, false, true, true, 'gold')
+const enterpriseOnly = (id: string): ComparisonRow => row(id, false, false, true, 'enterprise')
 
 export const comparisonRows: ComparisonRow[] = [
   row('branches', 1, 3, 'unlimited'),
@@ -107,5 +109,5 @@ export const comparisonRows: ComparisonRow[] = [
   enterpriseOnly('generalLedger'),
   enterpriseOnly('crossBranch'),
   enterpriseOnly('migration'),
-  row('support', 'standard', 'priority', 'dedicated'),
+  row('support', 'standard', 'priority', 'dedicated', 'support'),
 ]

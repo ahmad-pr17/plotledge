@@ -19,7 +19,7 @@ const common: Messages['common'] = {
     closeMenu: 'إغلاق القائمة',
   },
   header: {
-    login: 'تسجيل الدخول',
+    login: 'لديك حساب؟',
     signup: 'ابدأ تجربتك المجانية',
     demo: 'احجز عرضًا تجريبيًا',
     demoFree: 'احجز عرضًا تجريبيًا مجانيًا',

@@ -20,7 +20,7 @@ const common: Messages['common'] = {
     closeMenu: 'Chiudi il menu',
   },
   header: {
-    login: 'Accedi',
+    login: 'Sei già cliente?',
     signup: 'Inizia la prova gratuita',
     demo: 'Prenota una demo',
     demoFree: 'Prenota una demo gratuita',

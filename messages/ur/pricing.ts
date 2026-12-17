@@ -3,11 +3,14 @@ import type { Messages } from '@/i18n/messages'
 const pricing: Messages['pricing'] = {
   eyebrow: 'قیمتیں',
   title: 'مفت ٹرائل سے شروع کریں۔ پھر پلان چنیں۔',
-  description: '{days} دن مفت آزمائیں، پھر پلانز {price} ماہانہ سے۔ سالانہ ادائیگی پر {pct}% بچائیں۔',
+  description: '{days} دن مفت آزمائیں، پھر پلانز {price} ماہانہ سے۔ سالانہ ادائیگی پر {pct}% تک بچائیں۔',
   tabs: { label: 'پلان کی قسم', plans: 'پلانز' },
-  billing: { label: 'بلنگ کی مدت', monthly: 'ماہانہ', yearly: 'سالانہ', save: '{pct}% بچائیں' },
+  billing: { label: 'بلنگ کی مدت', monthly: 'ماہانہ', yearly: 'سالانہ', save: '{pct}% تک بچائیں' },
   currencyNote: { converted: 'دیگر کرنسیوں میں رقوم اندازاً ہیں۔ بلنگ روپوں میں ہوتی ہے۔', pkr: 'قیمتیں PKR میں' },
   compare: 'ہر خصوصیت کا موازنہ کریں',
+  fullPricing: 'مکمل قیمتیں اور عام سوالات دیکھیں',
+  trustLine: 'ادائیگی درکار نہیں · کسی بھی وقت منسوخ کریں',
+  tryFree: 'مفت آزمائیں',
   card: {
     bestOffer: 'بہترین پیشکش',
     startHere: 'یہاں سے شروع کریں',
@@ -22,17 +25,17 @@ const pricing: Messages['pricing'] = {
     enterpriseNote: 'آپ کی سوسائٹی یا گروپ کے مطابق قیمت',
     approx: 'تقریباً {amount} ماہانہ',
     sendMessage: 'پیغام بھیجیں',
-    startTrial: 'مفت ٹرائل شروع کریں',
+    startTrial: 'ابھی مفت شروع کریں',
     bookDemo: 'ڈیمو بک کریں',
     comparePlans: 'پلانز کا موازنہ کریں',
     enterpriseWhatsappMessage: 'السلام علیکم Plot Ledge، میں اپنی سوسائٹی کے لیے Enterprise پلان کے بارے میں بات کرنا چاہتا ہوں۔',
   },
   /** Highlights per plan, keyed by plan id. */
   plans: {
-    trial: { highlights: ['{days} دن، کوئی ادائیگی درکار نہیں', 'سودے، قسطیں اور رسیدیں', 'منفرد ID والی رسیدیں'] },
-    silver: { highlights: ['1 برانچ، 5 منصوبے', '1,000 پلاٹ اور 250 فعال سودوں تک', '3 عملے کے افراد اور 10 سیلز پرسن', 'سودے، قسطیں، لیڈز اور رسیدیں'] },
-    gold: { highlights: ['Silver کی ہر چیز', '3 برانچیں، 25 منصوبے', '10,000 پلاٹ اور 2,500 فعال سودوں تک', '8 عملے کے افراد اور 40 سیلز پرسن', 'سرمایہ کار، ڈیلر میوچلز اور فارمز لیجر', 'Excel امپورٹ، بیک اپ اور ترجیحی سپورٹ'] },
-    enterprise: { highlights: ['Gold کی ہر چیز', 'لامحدود برانچیں، منصوبے، پلاٹ اور سودے', 'لامحدود عملہ اور سیلز پرسن', 'قرضے، جنرل لیجر اور کراس برانچ رپورٹس', 'ڈیٹا منتقلی میں مدد اور مخصوص سپورٹ'] },
+    trial: { audience: 'بغیر ادائیگی کے دیکھیں کہ آپ کے لیے موزوں ہے', highlights: ['{days} دن، کوئی ادائیگی درکار نہیں', 'سودے، قسطیں اور رسیدیں', 'منفرد ID والی رسیدیں'] },
+    silver: { audience: 'ایک دفتر یا چھوٹی ڈیلر ٹیم کے لیے', highlights: ['1 برانچ، 5 منصوبے', '1,000 پلاٹ اور 250 فعال سودوں تک', '3 عملے کے افراد اور 10 سیلز پرسن', 'سودے، قسطیں، لیڈز اور رسیدیں'] },
+    gold: { audience: 'سرمایہ کاروں اور برانچوں والی بڑھتی ٹیموں کے لیے', highlights: ['Silver کی ہر چیز', '3 برانچیں، 25 منصوبے', '10,000 پلاٹ اور 2,500 فعال سودوں تک', '8 عملے کے افراد اور 40 سیلز پرسن', 'سرمایہ کار، ڈیلر میوچلز اور فارمز لیجر', 'Excel امپورٹ، بیک اپ اور ترجیحی سپورٹ'] },
+    enterprise: { audience: 'ہاؤسنگ سوسائٹیوں اور بڑی ٹیموں والے ڈیولپرز کے لیے', highlights: ['Gold کی ہر چیز', 'لامحدود برانچیں، منصوبے، پلاٹ اور سودے', 'لامحدود عملہ اور سیلز پرسن', 'قرضے، جنرل لیجر اور کراس برانچ رپورٹس', 'ڈیٹا منتقلی میں مدد اور مخصوص سپورٹ'] },
   },
   table: {
     caption: 'Silver، Gold اور Enterprise پلانز کی خصوصیات کا موازنہ',
@@ -41,6 +44,8 @@ const pricing: Messages['pricing'] = {
     notIncluded: 'شامل نہیں',
     unlimited: 'لامحدود',
     support: { standard: 'معیاری', priority: 'ترجیحی', dedicated: 'مخصوص، SLA کے ساتھ' },
+    /** Section headings inside the comparison table. */
+    groups: { limits: 'پلان کی حدود', core: 'ہر پلان میں', gold: 'Gold اور اس سے اوپر', enterprise: 'صرف Enterprise' },
     /** Row labels keyed by the row ids in data/pricing.ts. */
     rows: {
       branches: 'برانچیں',

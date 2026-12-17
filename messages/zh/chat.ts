@@ -71,7 +71,7 @@ const chat: Messages['chat'] = {
     {
       id: 'pricing',
       keywords: ['价格', '价钱', '多少钱', '收费', '费用', '套餐', '报价', '免费', '试用', 'price', 'pricing', 'cost', 'plan', 'fee'],
-      answer: 'Silver 套餐每月 {silver} 起。Gold 套餐每月 {gold}，按年付费可节省 {pct}%（免两个月费用）。Enterprise 套餐面向多分支机构的开发商、住宅项目和大型集团报价，请联系我们。',
+      answer: 'Silver 套餐每月 {silver} 起。Gold 套餐每月 {gold}，按年付费最高最高可节省 {pct}%。Enterprise 套餐面向多分支机构的开发商、住宅项目和大型集团报价，请联系我们。',
     },
     {
       id: 'import',

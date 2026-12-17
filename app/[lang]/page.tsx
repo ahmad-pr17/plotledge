@@ -6,18 +6,16 @@ import { Hero } from '@/components/sections/hero'
 import { SolutionLinks } from '@/components/sections/solution-links'
 import { Navbar } from '@/components/sections/navbar'
 import { StickyQr } from '@/components/sections/sticky-qr'
+import { TryForFree } from '@/components/sections/try-for-free'
 import { ProblemSolution } from '@/components/sections/problem-solution'
 import { faqJsonLd, jsonLdString } from '@/lib/jsonld'
 import { getMessages } from '@/i18n/server'
-import { getRates } from '@/lib/rates'
 
 // Below-the-fold sections with charts and interactive widgets are split into their own chunks.
 // They still render on the server, so the content stays in the HTML for search engines.
-const Pricing = dynamic(() => import('@/components/sections/pricing').then((m) => m.Pricing))
 const Faq = dynamic(() => import('@/components/sections/faq').then((m) => m.Faq))
 
 export default async function Page() {
-  const rates = await getRates()
   const m = await getMessages()
   return (
     <>
@@ -25,7 +23,7 @@ export default async function Page() {
       <main id="content">
         <Hero />
         <ProblemSolution />
-        <Pricing rates={rates} />
+        <TryForFree />
         <SolutionLinks />
         <Faq />
         <FinalCta />

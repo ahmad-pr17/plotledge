@@ -1,6 +1,6 @@
 import { LOCALE_META, type Locale } from '@/i18n/config'
 import { localePath } from '@/i18n/path'
-import { GOLD_MONTHLY, SILVER_MONTHLY } from '@/data/pricing'
+import { GOLD_MONTHLY, GOLD_YEARLY, SILVER_MONTHLY, SILVER_YEARLY, TRIAL } from '@/data/pricing'
 import { CONTACT_CITY, CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, SITE_NAME, SITE_URL, SOCIAL_LINKS } from '@/lib/site'
 import { LOCALES } from '@/i18n/config'
 
@@ -60,6 +60,38 @@ export function siteJsonLd(locale: Locale, description: string) {
           })),
         ],
       },
+    ],
+  }
+}
+
+/** The pricing page: the same product with every priced plan, monthly and yearly, so search engines can show the prices. Enterprise is quoted per customer, so it has no price to list. */
+export function pricingJsonLd(locale: Locale, description: string, path: string) {
+  const url = `${SITE_URL}${localePath(locale, path)}`
+  const spec = (price: number, duration: 'P1M' | 'P1Y') => ({ '@type': 'UnitPriceSpecification', price, priceCurrency: 'PKR', billingDuration: duration })
+  const paid = (plan: string, monthly: number, yearly: number) => ({
+    '@type': 'Offer',
+    name: plan,
+    url,
+    price: monthly,
+    priceCurrency: 'PKR',
+    availability: 'https://schema.org/InStock',
+    priceSpecification: [spec(monthly, 'P1M'), spec(yearly, 'P1Y')],
+  })
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    '@id': `${url}#plans`,
+    name: SITE_NAME,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    description,
+    url,
+    inLanguage: LOCALE_META[locale].htmlLang,
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    offers: [
+      { '@type': 'Offer', name: `Trial (${TRIAL.days} days)`, url, price: 0, priceCurrency: 'PKR', availability: 'https://schema.org/InStock' },
+      paid('Silver', SILVER_MONTHLY, SILVER_YEARLY),
+      paid('Gold', GOLD_MONTHLY, GOLD_YEARLY),
     ],
   }
 }
