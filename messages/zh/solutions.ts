@@ -3,6 +3,7 @@ import type { Messages } from '@/i18n/messages'
 // 解决方案页（/solutions/<slug>）的简体中文文本。键、章节和常见问题的顺序与数量与英文文件一致。
 const solutions: Messages['solutions'] = {
   heading: '解决方案',
+  usedIn: '使用此功能的解决方案',
   homeTitle: '为地块业务的实际流程而设计',
   homeLead: '选择你要完成的工作，看看 Plot Ledge 如何处理。',
   breadcrumbHome: '首页',

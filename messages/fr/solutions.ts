@@ -3,6 +3,7 @@ import type { Messages } from '@/i18n/messages'
 // Textes français des pages solutions (/solutions/<slug>). Voir docs/i18n.md.
 const solutions: Messages['solutions'] = {
   heading: 'Solutions',
+  usedIn: 'Solutions qui utilisent cette fonctionnalité',
   homeTitle: 'Pensé pour le quotidien des activités de parcelles',
   homeLead: 'Choisissez la tâche qui vous concerne et voyez comment Plot Ledge la gère.',
   breadcrumbHome: 'Accueil',

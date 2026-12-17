@@ -61,4 +61,9 @@ export function getSolution(slug: string): (typeof SOLUTIONS)[number] | undefine
   return SOLUTIONS.find((s) => s.slug === slug)
 }
 
+/** The solution pages that link to a feature, for the "solutions that use this feature" list on the feature page. */
+export function solutionsUsing(feature: FeatureSlug) {
+  return SOLUTIONS.filter((s) => s.sections.some((sec) => (sec.features as readonly FeatureSlug[]).includes(feature)))
+}
+
 export const SOLUTION_LOCALES: readonly Locale[] = LOCALES

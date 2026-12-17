@@ -2,6 +2,7 @@ import type { Messages } from '@/i18n/messages'
 
 const solutions: Messages['solutions'] = {
   heading: 'Решения',
+  usedIn: 'Решения, где используется эта возможность',
   homeTitle: 'Создано для того, как работает бизнес с участками',
   homeLead: 'Выберите задачу и посмотрите, как с ней справляется Plot Ledge.',
   breadcrumbHome: 'Главная',

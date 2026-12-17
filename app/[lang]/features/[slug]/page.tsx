@@ -10,6 +10,7 @@ import { LocaleLink } from '@/components/shared/locale-link'
 import Image from 'next/image'
 import { FEATURE_GROUPS, FEATURE_LOCALES, FEATURE_SHOTS, FEATURE_SLUGS, FEATURE_TIER, featureGroupOf, isFeatureSlug } from '@/data/feature-pages'
 import { MEGA_MENU_ICONS } from '@/data/mega-menu'
+import { solutionsUsing } from '@/data/solutions'
 import { localePath } from '@/i18n/path'
 import { openGraphLocale, pageAlternates } from '@/i18n/seo'
 import { getLocale, getMessages } from '@/i18n/server'
@@ -49,7 +50,8 @@ export default async function FeaturePage({ params }: Params) {
   const locale = await getLocale()
   if (!FEATURE_LOCALES.includes(locale)) notFound()
 
-  const { featurePages: f, megaMenu, common } = await getMessages()
+  const { featurePages: f, megaMenu, common, solutions: sm } = await getMessages()
+  const solutions = solutionsUsing(slug)
   const page = f.pages[slug]
   const gi = featureGroupOf(slug)
   const group = megaMenu.groups[gi]
@@ -164,6 +166,22 @@ export default async function FeaturePage({ params }: Params) {
                 <li key={s.slug}>
                   <LocaleLink href={`/features/${s.slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary">
                     {s.title}
+                    <ArrowRight aria-hidden className="size-4 rtl:-scale-x-100" />
+                  </LocaleLink>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {solutions.length > 0 && (
+          <section aria-labelledby="solutions" className="mt-16">
+            <h2 id="solutions" className="font-display text-xl font-bold tracking-tight text-foreground">{sm.usedIn}</h2>
+            <ul className="mt-4 flex flex-wrap gap-3">
+              {solutions.map((s) => (
+                <li key={s.slug}>
+                  <LocaleLink href={`/solutions/${s.slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary">
+                    {sm.pages[s.slug].title}
                     <ArrowRight aria-hidden className="size-4 rtl:-scale-x-100" />
                   </LocaleLink>
                 </li>
