@@ -43,7 +43,7 @@ export async function TryForFree() {
           {c.startTrial} <ArrowRight aria-hidden className="rtl:-scale-x-100" />
         </ButtonLink>
         <p className="mt-6 flex items-center justify-center gap-2 text-sm text-emerald-100/90"><ShieldCheck aria-hidden className="size-4 text-amber-300" />{m.trustLine}</p>
-        <p className="relative z-10 mt-1 text-sm">
+        <p className="relative z-10 mt-2 text-sm">
           <LocaleLink href="/pricing" className="inline-flex min-h-11 items-center gap-2 font-semibold text-emerald-100 underline-offset-4 hover:text-white hover:underline">
             {m.fullPricing} <ArrowRight aria-hidden className="size-4 rtl:-scale-x-100" />
           </LocaleLink>
