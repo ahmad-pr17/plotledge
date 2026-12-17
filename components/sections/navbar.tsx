@@ -70,8 +70,8 @@ export function Navbar() {
           ))}
         </nav>
         <div className="hidden items-center gap-2 lg:flex">
-          <ButtonLink href={CRM_LOGIN_URL} variant="ghost">{m.common.header.login}</ButtonLink>
-          <ButtonLink href={DEMO_URL} variant="secondary" className="hidden xl:inline-flex">{m.common.header.demo}</ButtonLink>
+          {/* One main button. Existing customers get a quiet text link; demo booking lives in the hero, the pricing page and the mobile menu. */}
+          <ButtonLink href={CRM_LOGIN_URL} variant="link" className="text-muted-foreground hover:text-foreground">{m.common.header.login}</ButtonLink>
           <ButtonLink href={CRM_SIGNUP_URL}>{m.common.header.signup}</ButtonLink>
           <LanguageSwitcher />
         </div>

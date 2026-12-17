@@ -14,7 +14,8 @@ const securityHeaders = [
 const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  experimental: { globalNotFound: true },
+  // inlineCss puts the stylesheet in the HTML, so the first paint does not wait for a CSS request (most visitors are new).
+  experimental: { globalNotFound: true, inlineCss: true },
   devIndicators: false, // hides the dev-only route badge that sat over the hero preview
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
