@@ -3,6 +3,8 @@
 // The slugs, product screens and links between pages live in data/solutions.ts. Keep the sections and FAQs in the same order and number in every language.
 const solutions = {
   heading: 'Solutions',
+  homeTitle: 'Built for how plot businesses work',
+  homeLead: 'Pick the job you need done and see how Plot Ledge handles it.',
   breadcrumbHome: 'Home',
   breadcrumbFeatures: 'Features',
   demo: 'Book a free demo',

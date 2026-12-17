@@ -3,6 +3,8 @@ import type { Messages } from '@/i18n/messages'
 
 const solutions: Messages['solutions'] = {
   heading: 'Soluzioni',
+  homeTitle: 'Pensato per come lavorano le attività di lottizzazione',
+  homeLead: 'Scegliete il compito che vi serve e scoprite come lo gestisce Plot Ledge.',
   breadcrumbHome: 'Home',
   breadcrumbFeatures: 'Funzionalità',
   demo: 'Prenota una demo gratuita',

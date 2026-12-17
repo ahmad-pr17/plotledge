@@ -2,6 +2,8 @@ import type { Messages } from '@/i18n/messages'
 
 const solutions: Messages['solutions'] = {
   heading: 'الحلول',
+  homeTitle: 'مصمَّم لطريقة عمل أعمال الأراضي',
+  homeLead: 'اختر المهمة التي تحتاجها وشاهد كيف يتعامل معها Plot Ledge.',
   breadcrumbHome: 'الرئيسية',
   breadcrumbFeatures: 'المزايا',
   demo: 'احجز عرضًا تجريبيًا مجانيًا',

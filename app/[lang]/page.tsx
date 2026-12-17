@@ -3,6 +3,7 @@ import { FinalCta } from '@/components/sections/final-cta'
 import { FloatingActions } from '@/components/sections/floating-actions'
 import { Footer } from '@/components/sections/footer'
 import { Hero } from '@/components/sections/hero'
+import { SolutionLinks } from '@/components/sections/solution-links'
 import { Navbar } from '@/components/sections/navbar'
 import { StickyQr } from '@/components/sections/sticky-qr'
 import { ProblemSolution } from '@/components/sections/problem-solution'
@@ -25,6 +26,7 @@ export default async function Page() {
         <Hero />
         <ProblemSolution />
         <Pricing rates={rates} />
+        <SolutionLinks />
         <Faq />
         <FinalCta />
       </main>

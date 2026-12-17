@@ -2,6 +2,8 @@ import type { Messages } from '@/i18n/messages'
 
 const solutions: Messages['solutions'] = {
   heading: 'حل',
+  homeTitle: 'پلاٹ کے کاروبار کے طریقۂ کار کے مطابق بنایا گیا',
+  homeLead: 'جو کام آپ کو درکار ہے اسے چنیں اور دیکھیں کہ Plot Ledge اسے کیسے سنبھالتا ہے۔',
   breadcrumbHome: 'ہوم',
   breadcrumbFeatures: 'خصوصیات',
   demo: 'مفت ڈیمو بک کریں',
